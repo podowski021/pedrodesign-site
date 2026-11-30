@@ -1093,10 +1093,11 @@ html,body{overflow-x:clip}
 
 /* FAQ com busca */
 .fq{position:relative;overflow:hidden;padding-block:clamp(80px,10vw,130px);background:linear-gradient(180deg,#dfe7ff 0%,#eef3ff 45%,#fff 100%);color:#0b1a44}
-.fq-head{text-align:center;max-width:760px}
+.fq-head{text-align:center;max-width:960px}
 .fq-head h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;color:#0b1a44;text-wrap:balance}
 .fq-head h2 em{font-style:normal;color:#1f56d8}
 .fq-head p{margin:18px auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#4a5878;max-width:52ch;text-wrap:balance}
+@media (min-width:900px){.fq-head p{max-width:none;white-space:nowrap;font-size:17px}}
 .fp{max-width:720px;margin:clamp(34px,4.5vw,52px) auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
 .fp-search{position:relative;display:flex;align-items:center}
 .fp-search>svg{position:absolute;left:20px;width:18px;height:18px;color:#2563eb;pointer-events:none}
