@@ -1097,8 +1097,8 @@ html,body{overflow-x:clip}
 .fq-head h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;color:#0b1a44;text-wrap:balance}
 .fq-head h2 em{font-style:normal;color:#1f56d8}
 .fq-head p{margin:18px auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#4a5878;max-width:52ch;text-wrap:balance}
-.fq-rows{display:grid;gap:22px;margin-top:clamp(40px,5vw,60px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.fq-row{overflow:hidden;padding-block:6px 34px;margin-block:-6px -34px}
+.fq-rows{display:grid;gap:0;margin-top:clamp(34px,4.5vw,54px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.fq-row{overflow:hidden;padding-block:6px 30px}
 .fq-track{display:flex;width:max-content;animation:fqL var(--fq-t,70s) linear infinite}
 .fq-r .fq-track{animation-name:fqR;--fq-t:60s}
 .fq-row:hover .fq-track{animation-play-state:paused}
@@ -1108,8 +1108,46 @@ html,body{overflow-x:clip}
 .fq-card{flex:none;width:380px;text-align:left;display:flex;flex-direction:column;gap:12px;padding:26px 28px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(11,79,216,.07),0 18px 40px -26px rgba(11,40,120,.45)}
 .fq-card h3{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:#0b1a44}
 .fq-card p{font-size:15.5px;line-height:1.6;color:#4a5878}
-@media (max-width:560px){.fq-card{width:290px;padding:22px}.fq-card h3{font-size:17px}.fq-card p{font-size:14.5px}.fq-rows{gap:16px}}
+@media (max-width:560px){.fq-card{width:290px;padding:22px}.fq-card h3{font-size:17px}.fq-card p{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.fq-track{animation:none}.fq-row{overflow-x:auto}}
+
+
+/* parte final: corrida no Google */
+.fe-spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),rgba(110,168,255,.18),transparent 70%);opacity:0;transition:opacity .6s}
+.fs-end:hover .fe-spot{opacity:1}
+.fe-race{width:min(100%,520px);margin:36px auto 0;padding:14px;border-radius:24px;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(160,195,255,.22),0 30px 60px -30px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fe-sb{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:999px;background:#fff;color:#0b1a44;font-family:var(--display);font-size:15px;font-weight:600}
+.fe-sb svg{width:18px;height:18px;color:#2563eb;flex:none}
+.fe-q{white-space:nowrap;overflow:hidden}
+.fe-caret{width:2px;height:18px;margin-left:-6px;background:#2563eb;animation:feBlink 1s steps(2) infinite}
+@keyframes feBlink{50%{opacity:0}}
+.fe-list{position:relative;height:136px;margin-top:10px}
+.fe-row{position:absolute;left:0;right:0;height:62px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:16px;color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.fe-av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;font-family:var(--display);font-size:12px;font-weight:800;background:rgba(255,255,255,.14);color:#cbd8f5}
+.fe-nm{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.fe-nm b{font-family:var(--display);font-size:15px;font-weight:700}
+.fe-nm small{font-size:12px;color:#9fb1d6}
+.fe-rk{position:relative;margin-left:auto;width:34px;height:24px;font-family:var(--display);font-size:20px;font-weight:800}
+.fe-rk i{position:absolute;inset:0;font-style:normal;text-align:right;transition:opacity .4s}
+.fe-tag{margin-left:auto;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#0f7a3e;background:#dcfce7}
+.fe-tag+.fe-rk{margin-left:12px}
+.fe-them{animation:feThem 7s cubic-bezier(.65,0,.35,1) infinite}
+.fe-you{animation:feYou 7s cubic-bezier(.65,0,.35,1) infinite}
+.fe-them .fe-rk i:nth-child(2),.fe-you .fe-rk i:nth-child(2){animation:feRk2 7s infinite}
+.fe-them .fe-rk i:nth-child(1),.fe-you .fe-rk i:nth-child(1){animation:feRk1 7s infinite}
+.fe-you .fe-tag{animation:feTag 7s infinite}
+@keyframes feThem{0%,30%{top:0;opacity:1}45%,88%{top:74px;opacity:.55}100%{top:0;opacity:1}}
+@keyframes feYou{0%,30%{top:74px;background:rgba(255,255,255,.07);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}45%,88%{top:0;background:#fff;color:#0b1a44;box-shadow:0 0 0 2px #22c55e,0 18px 40px -12px rgba(34,197,94,.6)}100%{top:74px;background:rgba(255,255,255,.07);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}}
+@keyframes feRk1{0%,36%{opacity:1}40%,92%{opacity:0}96%,100%{opacity:1}}
+@keyframes feRk2{0%,36%{opacity:0}40%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes feTag{0%,40%{opacity:0;transform:scale(.8)}48%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(.8)}}
+.fe-you .fe-av{background:#2563eb;color:#fff}
+.fe-you small{color:inherit;opacity:.7}
+.fs-end .fe-w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .7s ease;transition-delay:calc(var(--w) * 55ms)}
+.fs-end.fe-in .fe-w{opacity:1;transform:none;filter:none}
+.fs-end h2 b .fe-w{font-weight:800!important}
+@media (max-width:560px){.fe-race{padding:10px;border-radius:20px}.fe-sb{font-size:13.5px;height:42px}.fe-row{gap:10px;padding:0 12px}.fe-nm b{font-size:14px}.fe-tag{font-size:10.5px;padding:3px 8px}.fe-rk{font-size:17px;width:28px}}
+@media (prefers-reduced-motion:reduce){.fe-them,.fe-you,.fe-rk i,.fe-tag,.fe-caret{animation:none!important}.fe-them{top:74px}.fe-you{top:0}.fs-end .fe-w{opacity:1;transform:none;filter:none}}
 
 /* Responsivo */
 @media (max-width:980px){
@@ -1343,10 +1381,17 @@ html,body{overflow-x:clip}
   </section>
 
   <!-- PARTE FINAL (igual à funilstart2) -->
-  <section class="fs-end" aria-labelledby="t-end">
+  <section class="fs-end" aria-labelledby="t-end"><span class="fe-spot" aria-hidden="true"></span>
     <div class="hero-bg" data-velaris data-bg="#000000" data-colors="#5b93f0,#1f56d8,#0a2470,#000000" data-speed="1.6" data-grain="0.3" data-sharp="1.7" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="t-end">Seu cliente vai <b>pesquisar hoje.</b> Ele vai encontrar <em><b>você</b> ou o seu <b>concorrente?</b></em></h2>
+      <div class="fe-race" aria-hidden="true">
+        <div class="fe-sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="fe-q"></span><i class="fe-caret"></i></div>
+        <div class="fe-list">
+          <div class="fe-row fe-them"><span class="fe-av">C</span><span class="fe-nm"><b>Seu concorrente</b><small>concorrente.com.br</small></span><span class="fe-rk"><i>1º</i><i>2º</i></span></div>
+          <div class="fe-row fe-you"><span class="fe-av">SE</span><span class="fe-nm"><b>Sua empresa</b><small>suaempresa.com.br</small></span><span class="fe-tag">Patrocinado</span><span class="fe-rk"><i>2º</i><i>1º</i></span></div>
+        </div>
+      </div>
       <div class="hero-ctas"><a class="btn btn-primary btn-rg" href="https://wa.me/5545999430100?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20colocar%20minha%20empresa%20no%20topo%20do%20Google%20%28Funil%20Start%29." target="_blank" rel="noopener">Quero minha empresa no topo do Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <p class="upsell">Quer uma equipe cuidando dos seus anúncios todo mês? <a href="../gestao-de-anuncios/">Conheça a Gestão de Anúncios</a></p>
@@ -1434,7 +1479,7 @@ html,body{overflow-x:clip}
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var sec = document.querySelector('.fs-prob'); if (!sec) return;
-  var groups = [['.fs-prob .prob-h','.fs-prob .pb-lead'],['.fs-prob .bt-grid > .bt'],['.ip-h'],['.ip-grid > .bn'],['.sol-txt > *','.sol-media'],['.fq-head h2','.fq-head p'],['.fs-end h2','.fs-end .hero-ctas']];
+  var groups = [['.fs-prob .prob-h','.fs-prob .pb-lead'],['.fs-prob .bt-grid > .bt'],['.ip-h'],['.ip-grid > .bn'],['.sol-txt > *','.sol-media'],['.fq-head h2','.fq-head p'],['.fe-race','.fs-end .hero-ctas']];
   var els = [];
   groups.forEach(function(g){ var k = 0; g.forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el){ el.style.setProperty('--d', (k++ * .12) + 's'); els.push(el); }); }); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
@@ -1463,6 +1508,32 @@ html,body{overflow-x:clip}
 <script>
 (function(){ var w = document.querySelector('.wa-float'); if (!w) return;
   setTimeout(function(){ w.classList.add('is-tip'); setTimeout(function(){ w.classList.remove('is-tip'); }, 5000); }, 4000);
+})();
+</script>
+<script>
+(function(){
+  var sec = document.querySelector('.fs-end'); if (!sec) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // título palavra por palavra
+  var h = sec.querySelector('h2'), n = 0;
+  (function wrap(el){ [].slice.call(el.childNodes).forEach(function(c){
+    if (c.nodeType === 3) { var f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(function(t){ if (!t) return; if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+        var sp = document.createElement('span'); sp.className = 'fe-w'; sp.style.setProperty('--w', n++); sp.textContent = t; f.appendChild(sp); });
+      c.parentNode.replaceChild(f, c);
+    } else if (c.nodeType === 1) wrap(c);
+  }); })(h);
+  if (reduce || !('IntersectionObserver' in window)) { sec.classList.add('fe-in'); }
+  else new IntersectionObserver(function(es){ var e = es[0];
+    if (e.intersectionRatio >= .25) sec.classList.add('fe-in'); else if (!e.isIntersecting) sec.classList.remove('fe-in');
+  }, {threshold: [0, .25]}).observe(sec);
+  // busca digitando
+  var q = sec.querySelector('.fe-q'), qs = ['dentista perto de mim','oficina mecânica aberta agora','loja de móveis planejados','clínica veterinária 24h','academia perto de mim'], i = 0;
+  function type(){ var t = qs[i++ % qs.length], k = 0; q.textContent = '';
+    (function step(){ if (k <= t.length) { q.textContent = t.slice(0, k++); setTimeout(step, 55); } else setTimeout(type, 7000 - t.length * 55); })(); }
+  if (reduce) q.textContent = qs[0]; else type();
+  // luz que segue o mouse
+  sec.addEventListener('pointermove', function(ev){ var r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); sec.style.setProperty('--my', (ev.clientY - r.top) + 'px'); });
 })();
 </script>
 <script src="../assets/velaris-v4.js"></script>
