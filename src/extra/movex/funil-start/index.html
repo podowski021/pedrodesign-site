@@ -1091,25 +1091,45 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.wa-float,.wa-ring,.wa-on::after{animation:none!important}.wa-ring{display:none}}
 
 
-/* FAQ rolando */
+/* FAQ com busca */
 .fq{position:relative;overflow:hidden;padding-block:clamp(80px,10vw,130px);background:linear-gradient(180deg,#dfe7ff 0%,#eef3ff 45%,#fff 100%);color:#0b1a44}
 .fq-head{text-align:center;max-width:760px}
 .fq-head h2{font-family:var(--display);font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em;color:#0b1a44;text-wrap:balance}
 .fq-head h2 em{font-style:normal;color:#1f56d8}
 .fq-head p{margin:18px auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#4a5878;max-width:52ch;text-wrap:balance}
-.fq-rows{display:grid;gap:0;margin-top:clamp(34px,4.5vw,54px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.fq-row{overflow:hidden;padding-block:6px 30px}
-.fq-track{display:flex;width:max-content;animation:fqL var(--fq-t,70s) linear infinite}
-.fq-r .fq-track{animation-name:fqR;--fq-t:60s}
-.fq-row:hover .fq-track{animation-play-state:paused}
-.fq-g{display:flex;gap:20px;padding-right:20px}
-@keyframes fqL{to{transform:translateX(-50%)}}
-@keyframes fqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.fq-card{flex:none;width:380px;text-align:left;display:flex;flex-direction:column;gap:12px;padding:26px 28px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(11,79,216,.07),0 18px 40px -26px rgba(11,40,120,.45)}
-.fq-card h3{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;color:#0b1a44}
-.fq-card p{font-size:15.5px;line-height:1.6;color:#4a5878}
-@media (max-width:560px){.fq-card{width:290px;padding:22px}.fq-card h3{font-size:17px}.fq-card p{font-size:14.5px}}
-@media (prefers-reduced-motion:reduce){.fq-track{animation:none}.fq-row{overflow-x:auto}}
+.fp{max-width:720px;margin:clamp(34px,4.5vw,52px) auto 0;display:flex;flex-direction:column;gap:12px;text-align:left}
+.fp-search{position:relative;display:flex;align-items:center}
+.fp-search>svg{position:absolute;left:20px;width:18px;height:18px;color:#2563eb;pointer-events:none}
+.fp-search input{width:100%;height:56px;padding:0 52px 0 50px;border:0;border-radius:999px;background:#fff;color:#0b1a44;font-family:var(--body);font-size:16px;box-shadow:0 0 0 1px rgba(11,79,216,.1),0 16px 36px -24px rgba(11,40,120,.45);outline:none;-webkit-appearance:none;appearance:none;transition:box-shadow .3s}
+.fp-search input::-webkit-search-cancel-button,.fp-search input::-webkit-search-decoration{-webkit-appearance:none}
+.fp-search input::placeholder{color:#8a96b2}
+.fp-search input:focus{box-shadow:0 0 0 2px rgba(37,99,235,.45),0 16px 36px -24px rgba(11,40,120,.45)}
+.fp-clear{position:absolute;right:12px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#6b7896;cursor:pointer}
+.fp-clear:hover{background:#eef3ff;color:#0b1a44}.fp-clear svg{width:16px;height:16px}
+.fp-list{display:flex;flex-direction:column;gap:10px}
+.fp-item{border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(11,79,216,.07),0 14px 30px -26px rgba(11,40,120,.5);transition:box-shadow .4s,opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.fp-item.is-open{box-shadow:0 0 0 1.5px rgba(37,99,235,.35),0 20px 40px -26px rgba(11,40,120,.55)}
+.fp-item[hidden]{display:none}
+.fp-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border:0;background:none;text-align:left;cursor:pointer;color:#0b1a44;border-radius:20px}
+.fp-btn:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
+.fp-q{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
+.fp-ch{flex:none;width:20px;height:20px;padding:6px;box-sizing:content-box;border-radius:50%;background:#eef3ff;color:#2563eb;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
+.fp-item.is-open .fp-ch{transform:rotate(180deg);background:#2563eb;color:#fff}
+.fp-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}
+.fp-item.is-open .fp-panel{grid-template-rows:1fr}
+.fp-in{overflow:hidden}
+.fp-a{padding:0 22px 22px;font-size:15.5px;line-height:1.65;color:#4a5878;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.fp-item.is-open .fp-a{opacity:1;transform:none;transition-delay:.06s}
+.fp mark{background:#fde68a;color:inherit;border-radius:4px;padding:0 2px}
+.fp-empty{padding:28px 8px;text-align:center;font-size:15px;color:#6b7896}
+.fp-empty a{color:#1f56d8;font-weight:700}
+@media (max-width:560px){.fp-btn{padding:18px}.fp-q{font-size:16px}.fp-a{padding:0 18px 18px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fp-panel,.fp-a,.fp-ch{transition:none}}
+/* botão nas seções */
+.sec-cta{display:flex;justify-content:center;margin-top:clamp(36px,4.5vw,52px)}
+.sol-cta{justify-content:flex-start;margin-top:32px}
+@media (max-width:980px){.sol-cta{justify-content:center}}
+@media (max-width:560px){.sec-cta .btn-rg{width:100%;justify-content:center}}
 
 
 /* parte final: corrida no Google */
@@ -1349,6 +1369,7 @@ html,body{overflow-x:clip}
 <svg class="bn-flow" viewBox="0 0 200 60" fill="none" aria-hidden="true"><path d="M100 0v22c0 10-8 14-30 14H40c-10 0-14 6-14 14v10M100 22c0 10 8 14 30 14h30c10 0 14 6 14 14v10M100 0v60"/></svg>
 <div class="bn-leads"><span class="bn-lead l1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Z"/></svg>Novo contato</span><span class="bn-lead l2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ligação</span><span class="bn-lead l3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>Rota</span></div></div><div class="bn-t"><span class="bn-k">03</span><i class="bn-ln" aria-hidden="true"></i><p>Quem já tem site (ou quer uma página nova) e quer <b>transformar buscas em clientes</b></p></div></article>
       </div>
+      <div class="sec-cta"><a class="btn btn-primary btn-rg" href="https://wa.me/5545999430100?text=Ol%C3%A1%2C%20Movex%21%20Quero%20saber%20mais%20sobre%20o%20Funil%20Start." target="_blank" rel="noopener">Quero estar no topo do Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 
@@ -1359,6 +1380,7 @@ html,body{overflow-x:clip}
         <h2 id="t-sol"><b>Domínio total</b> do Google <em>na sua <b>região.</b></em></h2>
         <p>O Funil Start é a implementação completa para sua empresa aparecer onde a <strong>intenção de compra</strong> acontece. Otimizamos sua presença local no <strong>Google Meu Negócio</strong> e criamos sua campanha no <strong>Google Ads</strong> com as palavras que o seu cliente realmente pesquisa.</p>
         <p>O resultado: sua marca vira a <strong>primeira e a mais confiável opção</strong> no momento exato em que o cliente decide comprar.</p>
+        <div class="sec-cta sol-cta"><a class="btn btn-primary btn-rg" href="https://wa.me/5545999430100?text=Ol%C3%A1%2C%20Movex%21%20Quero%20saber%20mais%20sobre%20o%20Funil%20Start." target="_blank" rel="noopener">Quero estar no topo do Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
       <div class="sol-media">
         <figure class="sol-shot"><img src="../assets/fs-mapa-v1.webp" alt="Busca no Google Maps com o anúncio patrocinado no topo da lista e no mapa" width="1600" height="779" loading="lazy"></figure>
@@ -1367,17 +1389,44 @@ html,body{overflow-x:clip}
     </div>
   </section>
 
-  <!-- DÚVIDAS (FAQ rolando) -->
+  <!-- DÚVIDAS (FAQ com busca) -->
   <section class="fq" id="duvidas" aria-labelledby="t-faq">
     <div class="wrap fq-head">
       <h2 id="t-faq">Dúvidas antes de <em><b>começar.</b></em></h2>
       <p>Tudo o que você precisa saber sobre o Funil Start. Se ficar alguma dúvida, é só chamar no WhatsApp.</p>
     </div>
-    <div class="fq-rows" aria-hidden="true">
-      <div class="fq-row fq-l"><div class="fq-track"><div class="fq-g"><article class="fq-card"><h3>Preciso pagar mensalidade?</h3><p>Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</p></article><article class="fq-card"><h3>O valor dos anúncios está incluso?</h3><p>Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</p></article><article class="fq-card"><h3>Vocês garantem resultado?</h3><p>Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</p></article><article class="fq-card"><h3>Preciso pagar mensalidade?</h3><p>Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</p></article><article class="fq-card"><h3>O valor dos anúncios está incluso?</h3><p>Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</p></article><article class="fq-card"><h3>Vocês garantem resultado?</h3><p>Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</p></article></div><div class="fq-g" aria-hidden="true"><article class="fq-card"><h3>Preciso pagar mensalidade?</h3><p>Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</p></article><article class="fq-card"><h3>O valor dos anúncios está incluso?</h3><p>Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</p></article><article class="fq-card"><h3>Vocês garantem resultado?</h3><p>Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</p></article><article class="fq-card"><h3>Preciso pagar mensalidade?</h3><p>Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</p></article><article class="fq-card"><h3>O valor dos anúncios está incluso?</h3><p>Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</p></article><article class="fq-card"><h3>Vocês garantem resultado?</h3><p>Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</p></article></div></div></div>
-      <div class="fq-row fq-r"><div class="fq-track"><div class="fq-g"><article class="fq-card"><h3>Preciso ter site?</h3><p>Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</p></article><article class="fq-card"><h3>Atende fora de Cascavel?</h3><p>Sim, atendemos todo o Brasil.</p></article><article class="fq-card"><h3>E depois dos 2 meses?</h3><p>Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</p></article><article class="fq-card"><h3>Preciso ter site?</h3><p>Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</p></article><article class="fq-card"><h3>Atende fora de Cascavel?</h3><p>Sim, atendemos todo o Brasil.</p></article><article class="fq-card"><h3>E depois dos 2 meses?</h3><p>Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</p></article></div><div class="fq-g" aria-hidden="true"><article class="fq-card"><h3>Preciso ter site?</h3><p>Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</p></article><article class="fq-card"><h3>Atende fora de Cascavel?</h3><p>Sim, atendemos todo o Brasil.</p></article><article class="fq-card"><h3>E depois dos 2 meses?</h3><p>Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</p></article><article class="fq-card"><h3>Preciso ter site?</h3><p>Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</p></article><article class="fq-card"><h3>Atende fora de Cascavel?</h3><p>Sim, atendemos todo o Brasil.</p></article><article class="fq-card"><h3>E depois dos 2 meses?</h3><p>Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</p></article></div></div></div>
+    <div class="wrap">
+      <div class="fp">
+        <div class="fp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" placeholder="Buscar uma dúvida..." aria-label="Buscar uma dúvida"><button class="fp-clear" type="button" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+        <div class="fp-list">
+        <div class="fp-item is-open" data-q="preciso pagar mensalidade? não. o funil start é pagamento único, com 2 meses de suporte inclusos.">
+          <button class="fp-btn" type="button" id="fp-t0" aria-controls="fp-p0" aria-expanded="true"><span class="fp-q">Preciso pagar mensalidade?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p0" role="region" aria-labelledby="fp-t0"><div class="fp-in"><p class="fp-a">Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</p></div></div>
+        </div>
+        <div class="fp-item" data-q="o valor dos anúncios está incluso? não. a verba é paga diretamente ao google, na sua conta, e você pode começar a partir de r$10 por dia. na conversa, indicamos o investimento ideal para o seu nicho.">
+          <button class="fp-btn" type="button" id="fp-t1" aria-controls="fp-p1" aria-expanded="false"><span class="fp-q">O valor dos anúncios está incluso?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p1" role="region" aria-labelledby="fp-t1"><div class="fp-in"><p class="fp-a">Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</p></div></div>
+        </div>
+        <div class="fp-item" data-q="vocês garantem resultado? nenhuma agência séria pode garantir resultado. o que garantimos é uma implementação estratégica, feita por agência google partner, e 2 meses de suporte para tirar o máximo das suas campanhas.">
+          <button class="fp-btn" type="button" id="fp-t2" aria-controls="fp-p2" aria-expanded="false"><span class="fp-q">Vocês garantem resultado?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p2" role="region" aria-labelledby="fp-t2"><div class="fp-in"><p class="fp-a">Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</p></div></div>
+        </div>
+        <div class="fp-item" data-q="preciso ter site? não necessariamente. dá para direcionar para o google meu negócio e o whatsapp, ou criamos uma página de conversão para você.">
+          <button class="fp-btn" type="button" id="fp-t3" aria-controls="fp-p3" aria-expanded="false"><span class="fp-q">Preciso ter site?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p3" role="region" aria-labelledby="fp-t3"><div class="fp-in"><p class="fp-a">Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</p></div></div>
+        </div>
+        <div class="fp-item" data-q="atende fora de cascavel? sim, atendemos todo o brasil.">
+          <button class="fp-btn" type="button" id="fp-t4" aria-controls="fp-p4" aria-expanded="false"><span class="fp-q">Atende fora de Cascavel?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p4" role="region" aria-labelledby="fp-t4"><div class="fp-in"><p class="fp-a">Sim, atendemos todo o Brasil.</p></div></div>
+        </div>
+        <div class="fp-item" data-q="e depois dos 2 meses? você segue com a estrutura pronta e o conhecimento que repassamos. se quiser, pode contratar a gestão mensal com a movex.">
+          <button class="fp-btn" type="button" id="fp-t5" aria-controls="fp-p5" aria-expanded="false"><span class="fp-q">E depois dos 2 meses?</span><svg class="fp-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fp-panel" id="fp-p5" role="region" aria-labelledby="fp-t5"><div class="fp-in"><p class="fp-a">Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</p></div></div>
+        </div>
+        </div>
+        <p class="fp-empty" hidden>Nenhuma dúvida encontrada. <a href="https://wa.me/5545999430100?text=Ol%C3%A1%2C%20Movex%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Funil%20Start." target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
+      </div>
     </div>
-    <ul class="sr-only"><li><b>Preciso pagar mensalidade?</b> Não. O Funil Start é pagamento único, com 2 meses de suporte inclusos.</li><li><b>O valor dos anúncios está incluso?</b> Não. A verba é paga diretamente ao Google, na sua conta, e você pode começar a partir de R$10 por dia. Na conversa, indicamos o investimento ideal para o seu nicho.</li><li><b>Vocês garantem resultado?</b> Nenhuma agência séria pode garantir resultado. O que garantimos é uma implementação estratégica, feita por agência Google Partner, e 2 meses de suporte para tirar o máximo das suas campanhas.</li><li><b>Preciso ter site?</b> Não necessariamente. Dá para direcionar para o Google Meu Negócio e o WhatsApp, ou criamos uma página de conversão para você.</li><li><b>Atende fora de Cascavel?</b> Sim, atendemos todo o Brasil.</li><li><b>E depois dos 2 meses?</b> Você segue com a estrutura pronta e o conhecimento que repassamos. Se quiser, pode contratar a gestão mensal com a Movex.</li></ul>
   </section>
 
   <!-- PARTE FINAL (igual à funilstart2) -->
@@ -1479,7 +1528,7 @@ html,body{overflow-x:clip}
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var sec = document.querySelector('.fs-prob'); if (!sec) return;
-  var groups = [['.fs-prob .prob-h','.fs-prob .pb-lead'],['.fs-prob .bt-grid > .bt'],['.ip-h'],['.ip-grid > .bn'],['.sol-txt > *','.sol-media'],['.fq-head h2','.fq-head p'],['.fe-race','.fs-end .hero-ctas']];
+  var groups = [['.fs-prob .prob-h','.fs-prob .pb-lead'],['.fs-prob .bt-grid > .bt'],['.ip-h'],['.ip-grid > .bn'],['.sol-txt > *','.sol-media'],['.fq-head h2','.fq-head p','.fp'],['.fe-race','.fs-end .hero-ctas']];
   var els = [];
   groups.forEach(function(g){ var k = 0; g.forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el){ el.style.setProperty('--d', (k++ * .12) + 's'); els.push(el); }); }); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
@@ -1534,6 +1583,30 @@ html,body{overflow-x:clip}
   if (reduce) q.textContent = qs[0]; else type();
   // luz que segue o mouse
   sec.addEventListener('pointermove', function(ev){ var r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); sec.style.setProperty('--my', (ev.clientY - r.top) + 'px'); });
+})();
+</script>
+<script>
+(function(){
+  var fp = document.querySelector('.fp'); if (!fp) return;
+  var items = [].slice.call(fp.querySelectorAll('.fp-item')), input = fp.querySelector('input'), clr = fp.querySelector('.fp-clear'), empty = fp.querySelector('.fp-empty');
+  items.forEach(function(it){ var q = it.querySelector('.fp-q'), a = it.querySelector('.fp-a'); it._q = q.textContent; it._a = a.textContent; });
+  function setOpen(it, on){ it.classList.toggle('is-open', on); it.querySelector('.fp-btn').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  items.forEach(function(it){ it.querySelector('.fp-btn').addEventListener('click', function(){ var on = !it.classList.contains('is-open'); items.forEach(function(o){ setOpen(o, false); }); setOpen(it, on); }); });
+  function esc(t){ return t.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function norm(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function hl(t, q){ if (!q) return esc(t); var nt = norm(t), nq = norm(q), out = '', i = 0, k;
+    while ((k = nt.indexOf(nq, i)) > -1) { out += esc(t.slice(i, k)) + '<mark>' + esc(t.slice(k, k + q.length)) + '</mark>'; i = k + q.length; }
+    return out + esc(t.slice(i)); }
+  var was = false;
+  input.addEventListener('input', function(){ var q = input.value.trim(), shown = [];
+    clr.hidden = !input.value;
+    items.forEach(function(it){ var ok = !q || norm(it._q + ' ' + it._a).indexOf(norm(q)) > -1; it.hidden = !ok;
+      it.querySelector('.fp-q').innerHTML = hl(it._q, q); it.querySelector('.fp-a').innerHTML = hl(it._a, q); if (ok) shown.push(it); });
+    empty.hidden = shown.length > 0;
+    if (q) { was = true; if (!shown.some(function(it){ return it.classList.contains('is-open'); })) { items.forEach(function(o){ setOpen(o, false); }); if (shown[0]) setOpen(shown[0], true); } }
+    else if (was) { was = false; items.forEach(function(o, i){ setOpen(o, i === 0); }); }
+  });
+  clr.addEventListener('click', function(){ input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
 })();
 </script>
 <script src="../assets/velaris-v4.js"></script>
