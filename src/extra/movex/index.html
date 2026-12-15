@@ -81,7 +81,9 @@ body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidd
 .lk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .lk-t{font-family:var(--display);font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.25}
 .lk-t b{font-weight:800}
-.lk-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-style:normal;font-family:var(--body);font-size:11px;font-weight:800;color:#3a2a00;background:linear-gradient(180deg,#ffe066,#facc15);box-shadow:0 4px 14px -4px rgba(250,204,21,.6),inset 0 1px 0 rgba(255,255,255,.5);vertical-align:3px;white-space:nowrap}
+.lk-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-style:normal;font-family:var(--body);font-size:11px;font-weight:800;color:#3a2a00;background:linear-gradient(180deg,#ffe066,#facc15);box-shadow:0 0 12px rgba(250,204,21,.35),0 4px 14px -4px rgba(250,204,21,.6),inset 0 1px 0 rgba(255,255,255,.5);vertical-align:3px;white-space:nowrap;animation:tagBloom 2.8s ease-in-out infinite}
+@keyframes tagBloom{50%{box-shadow:0 0 18px 2px rgba(250,204,21,.5),0 4px 14px -4px rgba(250,204,21,.7),inset 0 1px 0 rgba(255,255,255,.5)}}
+@media (prefers-reduced-motion:reduce){.lk-tag{animation:none}}
 .lk-d{font-size:14px;line-height:1.45;color:var(--mut)}
 .lk-go{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .35s,color .35s}
 .lk-go svg{width:17px;height:17px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
