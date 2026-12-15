@@ -33,7 +33,7 @@ Apresentação: fundo papel #EFEDE7, preto #0D0D0D, laranja #FF4F1A; fonte **Mon
 - `/movex/gestao-de-anuncios/` vem da prévia antiga: gerada pelo script do Claude (copy aplicada), **só formulário, nenhum WhatsApp**. O formulário manda para `painel/api.php?a=movexlead` → `../painel-data/movex-leads.json` + e-mail de aviso (mesma config de e-mail do painel).
 - `/movex/funil-start/` é a página do Funil Start de **antes da copy** (pedido do Pedro, 23/11): hero Velaris, painel Sem/Com Funil Start, planos, cronograma. A versão com a copy v6 está em `/movex/funilstart2/` (fora do menu).
 - `/movex/projetos/` (filtros + prints reais `assets/proj-*.webp` que rolam no hover).
-- `/movex/` (home) é uma árvore de links no estilo do Funil Start: logo, selos Google/Meta, redes, 4 cards arredondados com ícone azul e o botão verde do WhatsApp (mesmo brilho do botão do Funil Start), fundo Velaris azul do Funil Start.
+- `/movex/` (home) é a página de links feita a partir da prévia do Ezequiel (14/12): no computador 2 colunas (X da Movex desenhando, logo, título "Sua empresa vendendo mais pela internet.", selo "Atendendo todo o Brasil", selos Google/Meta + redes) e à direita 4 cards com miniatura (`assets/lk-*.webp`) + botão verde do WhatsApp; no celular tudo empilhado. Estilo do Funil Start (fundo Velaris azul, Sora).
 - CSS comum: `assets/movex.css`; JS comum: `assets/movex-ui.js` (barra de cookies `mx_ck`, revelação `.rv`). Fundo animado: `assets/velaris-v4.js`. WhatsApp da Movex: 55 45 99943-0100, uma mensagem pronta por página. Tudo com `noindex` até ir para movex.ag (canonical já aponta para movex.ag).
 
 ## Visitas (analytics próprio)
