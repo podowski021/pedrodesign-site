@@ -20,11 +20,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Movex","url":"https://movex.ag","email":"contato@movex.ag","slogan":"Movimento estratégico que impulsiona resultados","address":{"@type":"PostalAddress","addressLocality":"Cascavel","addressRegion":"PR","addressCountry":"BR"},"areaServed":"BR","sameAs":["https://www.instagram.com/movex.ag/","https://www.youtube.com/@ezemovex"]}</script>
 <style>
 :root{--display:"Sora","Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--mut:#a9b7d9;--line:rgba(160,195,255,.18)}
-html{background:#000}
+html{background:#000;overscroll-behavior-y:none}
 body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidden}
 .px{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.hero-bg{position:fixed;inset:0;z-index:-2}
-.px::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
+.hero-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-2;transform:translateZ(0)}
+.px::after{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
 .px-wrap{flex:1;width:min(100%,1160px);margin:0 auto;padding:clamp(24px,5vh,56px) max(20px,env(safe-area-inset-right,0px)) 32px max(20px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,6vw,80px);align-items:center;box-sizing:border-box}
 /* esquerda */
 .px-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
