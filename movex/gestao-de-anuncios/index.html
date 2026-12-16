@@ -1671,6 +1671,70 @@ html.fb-lock{overflow:hidden}
 .hero .fs-title em{display:inline!important}
 @media (min-width:561px){.hb{display:inline}.hero .fs-title{max-width:none!important;text-wrap:nowrap}}
 
+
+/* onde se perde: bento */
+.bx{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,60px)}
+.bx-c{position:relative;grid-column:span 2;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #e4e9f2,0 24px 48px -30px rgba(15,35,90,.35)}
+.bx-c.bx-w{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.bx-v{position:relative;display:grid;place-items:center;min-height:170px;padding:24px 20px 0}
+.bx-t{padding:22px 26px 26px;text-align:center}
+.bx-t h3{margin:6px 0 0;font-family:var(--display);font-size:20px;font-weight:500;line-height:1.1;letter-spacing:-.02em;color:#0b1a44}
+.bx-t h3 b{font-weight:800}
+.bx-t p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#4a5878}
+.bx-n{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.16em;color:#8a97b6}
+.bx-w .bx-t{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-align:left;padding:28px}
+.bx-ico{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#0b1a44;box-shadow:inset 0 0 0 1px #e4e9f2}
+.bx-ico::before{content:"";position:absolute;inset:-8px;border-radius:50%;box-shadow:inset 0 0 0 1px #eef1f7}
+.bx-ico svg{width:20px;height:20px}
+.bx-w .bx-v{padding:24px 24px 24px 0;min-height:0}
+/* 01 oval */
+.bx-oval{position:relative;display:grid;place-items:center;width:230px;height:94px}
+.bx-oval svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bx-oval path{fill:none;stroke:#ef4444;stroke-width:3;opacity:.0}
+.bx-oval path{fill:#fecaca;stroke:none;opacity:1;-webkit-mask:linear-gradient(90deg,#000 50%,transparent 50%) 100% 0/200% 100%;mask:linear-gradient(90deg,#000 50%,transparent 50%) 100% 0/200% 100%}
+.bx-a:not(.rvx-wait) .bx-oval path{animation:bxOval 1.1s cubic-bezier(.65,0,.35,1) .35s forwards}
+@keyframes bxOval{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.bx-oval span{position:relative;font-family:var(--display);font-size:36px;font-weight:800;letter-spacing:-.03em;color:#0b1a44}
+/* 02 alvo */
+.bx-tg{position:relative;width:150px;height:150px}
+.bx-tg i{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px #dbe3f1}
+.bx-tg .r1{inset:0}.bx-tg .r2{inset:24px}.bx-tg .r3{inset:48px;background:#eef4ff;box-shadow:inset 0 0 0 1px #c7d7fb}
+.bx-tg b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 6px rgba(37,99,235,.15)}
+.bx-tg em{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.14);transform:translate(var(--x),var(--y));animation:bxDrift 4.5s ease-in-out infinite alternate;animation-delay:var(--t)}
+@keyframes bxDrift{to{transform:translate(calc(var(--x) * 1.12),calc(var(--y) * 1.12 + 6px))}}
+/* 03 página */
+.bx-br{position:relative;width:100%;max-width:300px;height:140px;border-radius:14px 14px 0 0;background:#f6f8fc;box-shadow:inset 0 0 0 1px #e4e9f2;overflow:hidden;align-self:end}
+.bx-dots{position:absolute;left:12px;top:10px;display:flex;gap:4px}.bx-dots i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px #cbd5e1}
+.bx-br svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:105px}
+.bx-br .ln{fill:none;stroke:#2563eb;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.bx-p:not(.rvx-wait) .bx-br .ln{animation:bxLn 1.6s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes bxLn{to{stroke-dashoffset:0}}
+.bx-chip{position:absolute;right:10px;bottom:22px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#b91c1c;background:#fee2e2;box-shadow:0 6px 14px -8px rgba(185,28,28,.6);opacity:0;transform:translateY(6px);transition:opacity .5s 1.6s,transform .5s 1.6s}
+.bx-p:not(.rvx-wait) .bx-chip{opacity:1;transform:none}
+/* 04 chat */
+.bx-chat{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;max-width:260px;padding:16px;border-radius:16px;background:#f6f8fc;box-shadow:inset 0 0 0 1px #e4e9f2}
+.bx-msg{padding:9px 12px;border-radius:14px 14px 14px 4px;background:#fff;font-size:14px;font-weight:500;color:#0b1a44;box-shadow:0 4px 12px -6px rgba(15,35,90,.3)}
+.bx-msg small{margin-left:6px;font-size:10.5px;color:#3b82f6}
+.bx-seen{font-size:11.5px;color:#8a97b6}
+.bx-wait{display:inline-flex;align-items:center;gap:7px;align-self:center;margin-top:4px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#b91c1c;background:#fee2e2}
+.bx-wait i{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:bxBlink 1.6s ease-in-out infinite}
+@keyframes bxBlink{50%{opacity:.25}}
+/* 05 venda */
+.bx-ok{box-shadow:0 0 0 1.5px rgba(34,197,94,.5),0 24px 48px -28px rgba(22,163,74,.45);background:linear-gradient(180deg,#f3fdf7,#fff)}
+.bx-ok .bx-ico{color:#fff;background:#22c55e;box-shadow:none}.bx-ok .bx-ico::before{box-shadow:inset 0 0 0 1px rgba(34,197,94,.3)}
+.bx-tl{position:relative;list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:9px}
+.bx-tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#dbe3f1,#22c55e)}
+.bx-tl li{position:relative;display:flex;width:50%;justify-content:flex-end;padding-right:16px}
+.bx-tl li:nth-child(even){margin-left:50%;justify-content:flex-start;padding:0 0 0 16px}
+.bx-tl li::after{content:"";position:absolute;top:50%;right:-5px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #22c55e}
+.bx-tl li:nth-child(even)::after{right:auto;left:-5px}
+.bx-tl span{padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600;white-space:nowrap;color:#0b1a44;background:#fff;box-shadow:0 0 0 1px #e4e9f2,0 4px 10px -6px rgba(15,35,90,.3);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.bx-ok:not(.rvx-wait) .bx-tl span{opacity:1;transform:none}
+.bx-tl li:nth-child(2) span{transition-delay:.15s}.bx-tl li:nth-child(3) span{transition-delay:.3s}.bx-tl li:nth-child(4) span{transition-delay:.45s}.bx-tl li:nth-child(5) span{transition-delay:.6s}
+.bx-tl .fim span{color:#fff;background:#22c55e;box-shadow:0 8px 18px -8px rgba(22,163,74,.8)}
+@media (max-width:980px){.bx{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-c{grid-column:span 1}.bx-c.bx-p,.bx-c.bx-w{grid-column:span 2}}
+@media (max-width:620px){.bx{grid-template-columns:minmax(0,1fr)}.bx-c,.bx-c.bx-p,.bx-c.bx-w{grid-column:auto}.bx-c.bx-w{grid-template-columns:minmax(0,1fr)}.bx-w .bx-t{gap:18px;padding:26px 22px 8px}.bx-w .bx-v{padding:16px 22px 24px}.bx-oval{width:200px;height:82px}.bx-oval span{font-size:31px}}
+@media (prefers-reduced-motion:reduce){.bx *{animation:none!important;transition:none!important}.bx-oval path{-webkit-mask:none;mask:none}.bx-br .ln{stroke-dashoffset:0}.bx-chip,.bx-tl span{opacity:1;transform:none}}
 /* tamanhos de fonte padronizados com o Funil Start */
 #onde-perde h2,#diagnostico h2,#solucoes h2,#ia h2,#quem-somos h2,#como-funciona h2,#feedback h2,#para-quem h2,#form h2{font-size:clamp(32px,3.9vw,56px)!important;max-width:none!important;line-height:1.06!important;letter-spacing:-.03em!important}
 #onde-perde h2+p,#diagnostico h2+p,#solucoes h2+p,#ia h2+p,#quem-somos h2+p,#feedback h2+p,#form h2+p{font-size:18px!important}
@@ -1775,7 +1839,28 @@ html.fb-lock{overflow:hidden}
         <h2 id="t-leak">Por que a maioria dos anúncios <b>não vira venda?</b></h2>
         <p>O problema quase nunca é só o anúncio. A venda se perde em algum ponto do caminho, e quase sempre em mais de um:</p>
       </div>
-      <ol class="lk-flow"><li class="lk-step" style="--i:0"><span class="lk-n">01</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l5 4V5.5l-5 4H4.5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><b>Anúncio</b><span>Criativo e comunicação fracos</span><i class="lk-leak" aria-hidden="true"></i></li><li class="lk-step" style="--i:1"><span class="lk-n">02</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2.2 3 4.7"/></svg></span><b>Público</b><span>Muito clique, pouca intenção de compra</span><i class="lk-leak" aria-hidden="true"></i></li><li class="lk-step" style="--i:2"><span class="lk-n">03</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><b>Página</b><span>Página que não converte</span><i class="lk-leak" aria-hidden="true"></i></li><li class="lk-step" style="--i:3"><span class="lk-n">04</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 10h8"/></svg></span><b>Atendimento</b><span>O contato chega e esfria</span><i class="lk-leak" aria-hidden="true"></i></li><li class="lk-step ok" style="--i:4"><span class="lk-n">05</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Venda</b><span>O caminho inteiro funcionando</span></li></ol>
+      <div class="bx">
+        <article class="bx-c bx-a">
+          <div class="bx-v"><div class="bx-oval"><svg viewBox="0 0 254 104" aria-hidden="true"><path d="M112.891 97.7022C140.366 97.0802 171.004 94.6715 201.087 87.5116C210.43 85.2881 219.615 82.6412 228.284 78.2473C232.198 76.3179 235.905 73.9942 239.348 71.3124C241.85 69.2557 243.954 66.7571 245.555 63.9408C249.34 57.3235 248.281 50.5341 242.498 45.6109C239.033 42.7237 235.228 40.2703 231.169 38.3054C219.443 32.7209 207.141 28.4382 194.482 25.534C184.013 23.1927 173.358 21.7755 162.64 21.2989C161.376 21.3512 160.113 21.181 158.908 20.796C158.034 20.399 156.857 19.1682 156.962 18.4535C157.115 17.8927 157.381 17.3689 157.743 16.9139C158.104 16.4588 158.555 16.0821 159.067 15.8066C160.14 15.4683 161.274 15.3733 162.389 15.5286C179.805 15.3566 196.626 18.8373 212.998 24.462C220.978 27.2494 228.798 30.4747 236.423 34.1232C240.476 36.1159 244.202 38.7131 247.474 41.8258C254.342 48.2578 255.745 56.9397 251.841 65.4892C249.793 69.8582 246.736 73.6777 242.921 76.6327C236.224 82.0192 228.522 85.4602 220.502 88.2924C205.017 93.7847 188.964 96.9081 172.738 99.2109C153.442 101.949 133.993 103.478 114.506 103.79C91.1468 104.161 67.9334 102.97 45.1169 97.5831C36.0094 95.5616 27.2626 92.1655 19.1771 87.5116C13.839 84.5746 9.1557 80.5802 5.41318 75.7725C-0.54238 67.7259 -1.13794 59.1763 3.25594 50.2827C5.82447 45.3918 9.29572 41.0315 13.4863 37.4319C24.2989 27.5721 37.0438 20.9681 50.5431 15.7272C68.1451 8.8849 86.4883 5.1395 105.175 2.83669C129.045 0.0992292 153.151 0.134761 177.013 2.94256C197.672 5.23215 218.04 9.01724 237.588 16.3889C240.089 17.3418 242.498 18.5197 244.933 19.6446C246.627 20.4387 247.725 21.6695 246.997 23.615C246.455 25.1105 244.814 25.5605 242.63 24.5811C230.322 18.9961 217.233 16.1904 204.117 13.4376C188.761 10.3438 173.2 8.36665 157.558 7.52174C129.914 5.70776 102.154 8.06792 75.2124 14.5228C60.6177 17.8788 46.5758 23.2977 33.5102 30.6161C26.6595 34.3329 20.4123 39.0673 14.9818 44.658C12.9433 46.8071 11.1336 49.1622 9.58207 51.6855C4.87056 59.5336 5.61172 67.2494 11.9246 73.7608C15.2064 77.0494 18.8775 79.925 22.8564 82.3236C31.6176 87.7101 41.3848 90.5291 51.3902 92.5804C70.6068 96.5773 90.0219 97.7419 112.891 97.7022Z"/></svg><span>Ignorado</span></div></div>
+          <div class="bx-t"><span class="bx-n">01</span><h3>Anúncio <b>fraco</b></h3><p>Criativo e comunicação que não param a rolagem.</p></div>
+        </article>
+        <article class="bx-c bx-b">
+          <div class="bx-v"><div class="bx-tg" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b></b><em style="--x:-74px;--y:-30px;--t:0s"></em><em style="--x:78px;--y:-22px;--t:.8s"></em><em style="--x:-62px;--y:38px;--t:1.6s"></em><em style="--x:70px;--y:40px;--t:2.4s"></em><em style="--x:4px;--y:-62px;--t:1.2s"></em></div></div>
+          <div class="bx-t"><span class="bx-n">02</span><h3>Público <b>errado</b></h3><p>Muito clique, pouca intenção de compra.</p></div>
+        </article>
+        <article class="bx-c bx-p">
+          <div class="bx-v"><div class="bx-br"><span class="bx-dots"><i></i><i></i><i></i></span><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".22"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M0 18 C40 20 60 26 90 40 S140 52 170 70 S230 88 300 98 L300 110 L0 110Z" fill="url(#bxG)"/><path class="ln" pathLength="1" d="M0 18 C40 20 60 26 90 40 S140 52 170 70 S230 88 300 98"/></svg><span class="bx-chip">Saiu sem agir</span></div></div>
+          <div class="bx-t"><span class="bx-n">03</span><h3>Página que <b>não converte</b></h3><p>O cliente chega, não entende e vai embora.</p></div>
+        </article>
+        <article class="bx-c bx-w bx-at">
+          <div class="bx-t"><span class="bx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><div><span class="bx-n">04</span><h3>Atendimento <b>lento</b></h3><p>O contato chega e esfria antes da resposta.</p></div></div>
+          <div class="bx-v"><div class="bx-chat"><span class="bx-msg">Oi! Quanto custa? <small>14:02 ✓✓</small></span><span class="bx-seen">Visualizado</span><span class="bx-wait"><i></i>3h sem resposta</span></div></div>
+        </article>
+        <article class="bx-c bx-w bx-ok">
+          <div class="bx-t"><span class="bx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="bx-n">05</span><h3><b>Venda</b></h3><p>Quando o caminho inteiro funciona junto.</p></div></div>
+          <div class="bx-v"><ol class="bx-tl"><li><span>Anúncio certo</span></li><li><span>Público certo</span></li><li><span>Página que converte</span></li><li><span>Resposta rápida</span></li><li class="fim"><span>Venda ✓</span></li></ol></div>
+        </article>
+      </div>
       <p class="gs-punch">E o primeiro passo para corrigir é <b>enxergar.</b> É exatamente isso que o nosso <b>diagnóstico</b> faz.</p>
     </div>
   </section>
@@ -2251,7 +2336,7 @@ html.fb-lock{overflow:hidden}
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var sec = document.querySelector('.fs-prob'); if (!sec) return;
-  var groups = [['.gs-head > *'],['.lk-flow > li'],['.gs-punch'],['.sol-txt > *','.sol-media'],['.st-tabs','.st-panels'],['.ab-txt > *'],['.ab-s'],['.hw-s'],['.pq-c'],['.dg-copy > *','.diag-box'],['.fq-head h2','.fq-head p','.fp'],['.fs-end .fe-sub','.fs-end .hero-ctas']];
+  var groups = [['.gs-head > *'],['.bx > .bx-c'],['.gs-punch'],['.sol-txt > *','.sol-media'],['.st-tabs','.st-panels'],['.ab-txt > *'],['.ab-s'],['.hw-s'],['.pq-c'],['.dg-copy > *','.diag-box'],['.fq-head h2','.fq-head p','.fp'],['.fs-end .fe-sub','.fs-end .hero-ctas']];
   var els = [];
   groups.forEach(function(g){ var k = 0; g.forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el){ el.style.setProperty('--d', (k++ * .12) + 's'); els.push(el); }); }); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
