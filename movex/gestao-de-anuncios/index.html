@@ -1548,9 +1548,9 @@ html.fb-lock{overflow:hidden}
 @keyframes xFill{to{opacity:.28}}
 @keyframes xRun{to{stroke-dashoffset:-1}}
 @keyframes xShow{to{opacity:.85}}
-.x-base{animation:none;stroke-dashoffset:0}
-.x-fill{animation:none;opacity:.28}
-.x-spark{display:none}
+.eco:not(.x-on) .x-fill,.eco:not(.x-on) .x-base,.eco:not(.x-on) .x-spark{animation:none}
+.eco-core .x-base{stroke-width:12}.eco-core .x-spark{stroke-width:14}
+@media (prefers-reduced-motion:reduce){.eco .x-base{animation:none;stroke-dashoffset:0}.eco .x-fill{animation:none;opacity:.28}.eco .x-spark{display:none}}
 /* 07 quem somos */
 .gs-about{background:#fff;color:#0b1a44}
 .ab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center}
@@ -2294,6 +2294,12 @@ html.fb-lock{overflow:hidden}
   function f(v,el){ return el.dataset.fmt==='k' ? Math.round(v).toLocaleString('pt-BR') : Math.round(v); }
   els.forEach(function(el){ var end=+el.dataset.cnt; el.textContent=f(0,el); var t0=null;
     setTimeout(function(){ requestAnimationFrame(function st(t){ if(!t0)t0=t; var k=Math.min((t-t0)/1800,1); el.textContent=f(end*(1-Math.pow(1-k,3)),el); if(k<1) requestAnimationFrame(st); }); },900); });
+})();
+</script>
+<script>
+(function(){ var e=document.querySelector('.eco'); if(!e) return;
+  if(!('IntersectionObserver' in window)){ e.classList.add('x-on'); return; }
+  new IntersectionObserver(function(es){ var x=es[0]; if(x.intersectionRatio>=.35) e.classList.add('x-on'); else if(!x.isIntersecting) e.classList.remove('x-on'); },{threshold:[0,.35]}).observe(e);
 })();
 </script>
 <script src="../assets/velaris-v4.js"></script>
