@@ -1670,6 +1670,13 @@ html.fb-lock{overflow:hidden}
 .hb{display:none}
 .hero .fs-title em{display:inline!important}
 @media (min-width:561px){.hb{display:inline}.hero .fs-title{max-width:none!important;text-wrap:nowrap}}
+
+/* tamanhos de fonte padronizados com o Funil Start */
+#onde-perde h2,#diagnostico h2,#solucoes h2,#ia h2,#quem-somos h2,#como-funciona h2,#feedback h2,#para-quem h2,#form h2{font-size:clamp(32px,3.9vw,56px)!important;max-width:none!important;line-height:1.06!important;letter-spacing:-.03em!important}
+#onde-perde h2+p,#diagnostico h2+p,#solucoes h2+p,#ia h2+p,#quem-somos h2+p,#feedback h2+p,#form h2+p{font-size:18px!important}
+#ia h3,#como-funciona h3{font-size:20px!important;line-height:1.08!important;letter-spacing:-.02em!important}
+#ia h3+p,#como-funciona h3+p{font-size:15px!important;line-height:1.55!important}
+@media (max-width:760px){#onde-perde h2+p,#diagnostico h2+p,#solucoes h2+p,#ia h2+p,#quem-somos h2+p,#feedback h2+p,#form h2+p{font-size:16px!important}.hero .btn-rg{font-size:15px!important}}
 </style>
 <style>
 /* logos: no máximo 2 linhas; as demais entram no rodízio */
@@ -1724,7 +1731,7 @@ html.fb-lock{overflow:hidden}
           <li><span class="jr-ic"><svg viewBox="0 0 24 24"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span><b>Facebook</b><small>Foi lembrado da sua oferta</small></span></li>
           <li><span class="jr-ic"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799z"/><path fill="#FBBC04" d="M8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007z"/><path fill="#4285F4" d="M5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035z"/><path fill="#EA4335" d="M14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003z"/><path fill="#1A73E8" d="M9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></svg></span><span><b>“perto de mim”</b><small>Achou a sua empresa no mapa</small></span></li>
         </ol>
-        <div class="jr-sale"><span class="jr-sale-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Venda <span id="jr-n">#128</span></b><small>Novo cliente · agora</small></span><span class="jr-val">+R$ 1.480</span></div>
+        <div class="jr-sale"><span class="jr-sale-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Venda <span id="jr-n">#128</span></b><small>Novo cliente · agora</small></span><span class="jr-val" id="jr-v">+R$ 1.480</span></div>
       </div>
     </div>
   </section>
@@ -2120,14 +2127,14 @@ html.fb-lock{overflow:hidden}
 (function(){
   /* jornada do cliente no hero: os canais entram um por um e terminam na venda */
   var jr = document.getElementById('jr'); if (!jr) return;
-  var items = [].slice.call(jr.querySelectorAll('.jr-list li')), list = jr.querySelector('.jr-list'), n = 128, num = document.getElementById('jr-n');
+  var items = [].slice.call(jr.querySelectorAll('.jr-list li')), list = jr.querySelector('.jr-list'), n = 128, num = document.getElementById('jr-n'), val = document.getElementById('jr-v'), V = ['1.480','2.350','890','3.720','1.190','4.900','2.640','760'];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(k){ items.forEach(function(li, i){ li.classList.toggle('on', i <= k); li.classList.toggle('cur', i === k); }); list.style.setProperty('--p', k < 0 ? 0 : (k + 1) / items.length); }
   if (reduce) { show(items.length - 1); jr.classList.add('sold'); return; }
   function run(){
     jr.classList.remove('sold'); show(-1);
     items.forEach(function(li, i){ setTimeout(function(){ show(i); }, 500 + i * 900); });
-    setTimeout(function(){ items.forEach(function(li){ li.classList.remove('cur'); }); num.textContent = '#' + n; jr.classList.add('sold'); n++; }, 500 + items.length * 900);
+    setTimeout(function(){ items.forEach(function(li){ li.classList.remove('cur'); }); num.textContent = '#' + n; val.textContent = '+R$ ' + V[(n - 128) % V.length]; jr.classList.add('sold'); n++; }, 500 + items.length * 900);
     setTimeout(run, 500 + items.length * 900 + 3400);
   }
   run();
