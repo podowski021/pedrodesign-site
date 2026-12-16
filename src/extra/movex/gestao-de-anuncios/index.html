@@ -1607,16 +1607,14 @@ html.fb-lock{overflow:hidden}
 .par-band{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px 36px;flex-wrap:wrap}
 .par-band h2{margin:0;font-family:var(--display);font-size:clamp(18px,1.7vw,23px);line-height:1.25;letter-spacing:-.02em;color:#fff;max-width:26ch;text-wrap:balance}
 .par-band h2 b{font-weight:800}
-.par-row{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.par-row li{display:grid;place-items:center;height:48px;padding:0 6px;border-radius:12px}
-.par-row img{height:44px;width:auto;border-radius:9px;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
-.par-w{background:#fff;height:44px!important;padding:0 14px!important;border-radius:9px!important;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
-.par-row .par-w img{height:24px;border-radius:0;box-shadow:none}
-.par-t{min-width:98px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);padding:0 14px!important;line-height:1}
-.par-t b{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.par-t small{margin-top:3px;font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cfe0ff}
+.par-row{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:nowrap;gap:12px}
+.par-row li{flex:none;display:flex;align-items:center;justify-content:center;height:46px;padding:0;margin:0;border-radius:10px;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.par-row .par-s img{display:block;height:100%;width:auto;border-radius:10px}
+.par-row .par-w{width:132px;background:#fff}
+.par-row .par-w img{display:block;width:auto;height:auto;max-height:26px;max-width:104px}
 @media (max-width:980px){.par-band{justify-content:center;text-align:center}.par-band h2{max-width:none}.par-row{justify-content:center}}
-@media (max-width:560px){.par-row img{height:38px}.par-w{height:38px!important;padding:0 10px!important}.par-row .par-w img{height:20px}.par-t{min-width:84px}.par-row li{height:42px}}
+@media (max-width:560px){.par-row{gap:8px}.par-row li{height:40px}.par-row .par-w{width:96px}.par-row .par-w img{max-height:22px;max-width:78px}}
+@media (max-width:360px){.par-row{gap:6px}.par-row li{height:34px}.par-row .par-w{width:84px}.par-row .par-w img{max-height:19px;max-width:68px}}
 @media (prefers-reduced-motion:reduce){.gs-par::before{animation:none}}
 /* 12 formulário */
 .gs-form{background:radial-gradient(60% 70% at 85% 30%,rgba(37,99,235,.25),transparent 70%),#08132e;color:#fff}
@@ -1938,8 +1936,8 @@ html.fb-lock{overflow:hidden}
     <div class="wrap par-band">
       <h2 id="t-par">Parceiros oficiais das <b>maiores plataformas</b> do mercado.</h2>
       <ul class="par-row">
-        <li><img src="../assets/selo-google-partner-v1.webp" alt="Google Partner" width="236" height="176"></li>
-        <li><img src="../assets/selo-meta-business-partner-v1.webp" alt="Meta Business Partner" width="332" height="176"></li>
+        <li class="par-s"><img src="../assets/selo-google-partner-v1.webp" alt="Google Partner" width="236" height="176"></li>
+        <li class="par-s"><img src="../assets/selo-meta-business-partner-v1.webp" alt="Meta Business Partner" width="332" height="176"></li>
         <li class="par-w"><img src="../assets/lg-tintim-v1.webp" alt="Tintim" width="1397" height="423"></li>
         <li class="par-w"><img src="../assets/lg-clixx-crm-v1.svg" alt="Clixx CRM" width="172" height="56"></li>
       </ul>
