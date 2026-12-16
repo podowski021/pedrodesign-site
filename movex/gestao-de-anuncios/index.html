@@ -1575,7 +1575,17 @@ html.fb-lock{overflow:hidden}
 .hw-s h3{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.25}
 .hw-s p{font-size:14.5px;line-height:1.55;color:#b9c8ea}
 /* 09 depoimentos (fundo claro) */
-.gs-fb{position:relative;isolation:isolate;overflow:hidden;color:#0b1a44;background-color:#eef3fc;background-image:radial-gradient(55% 60% at 50% 62%,rgba(61,134,255,.22),transparent 70%),radial-gradient(35% 40% at 8% 10%,rgba(99,102,241,.12),transparent 70%),radial-gradient(35% 40% at 92% 95%,rgba(61,134,255,.14),transparent 70%),repeating-linear-gradient(135deg,rgba(11,79,216,.07) 0 1px,transparent 1px 10px)}
+.gs-fb{position:relative;isolation:isolate;overflow:hidden;color:#0b1a44;background-color:#eef3fc}
+.gs-fb::before{content:"";position:absolute;inset:-20px;z-index:-2;background-image:repeating-linear-gradient(135deg,rgba(11,79,216,.07) 0 1px,transparent 1px 10px);animation:fbHatch 14s linear infinite}
+.gs-fb::after{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1.6;left:15%;top:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(61,134,255,.28),transparent);filter:blur(10px);animation:fbGlow 12s ease-in-out infinite alternate}
+.fb-orb{position:absolute;z-index:-1;width:38%;aspect-ratio:1;border-radius:50%;filter:blur(30px);pointer-events:none}
+.fb-orb.a{left:-8%;top:-12%;background:radial-gradient(closest-side,rgba(99,102,241,.22),transparent);animation:fbA 16s ease-in-out infinite alternate}
+.fb-orb.b{right:-8%;bottom:-16%;background:radial-gradient(closest-side,rgba(61,134,255,.25),transparent);animation:fbB 18s ease-in-out infinite alternate}
+@keyframes fbHatch{to{transform:translate(28.28px,0)}}
+@keyframes fbGlow{0%{transform:translate(-8%,4%) scale(1)}100%{transform:translate(8%,-6%) scale(1.15)}}
+@keyframes fbA{to{transform:translate(40%,30%) scale(1.2)}}
+@keyframes fbB{to{transform:translate(-45%,-25%) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.gs-fb::before,.gs-fb::after,.fb-orb{animation:none}}
 .gs-fb .fb-thumbs{margin-top:clamp(30px,4vw,48px)}
 /* 10 para quem é */
 .gs-pq{background:#08132e;color:#fff}
@@ -1846,7 +1856,7 @@ html.fb-lock{overflow:hidden}
   </section>
 
   <!-- 09 DEPOIMENTOS -->
-  <section class="sec gs-fb" id="feedback" aria-labelledby="t-fb">
+  <section class="sec gs-fb" id="feedback" aria-labelledby="t-fb"><i class="fb-orb a" aria-hidden="true"></i><i class="fb-orb b" aria-hidden="true"></i>
     <div class="wrap">
       <div class="gs-head">
         <h2 id="t-fb">Veja o que dizem <b>sobre a Movex</b></h2>
