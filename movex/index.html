@@ -115,7 +115,7 @@ body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidd
   .px-mob{display:block;margin-top:18px}
   .lk{gap:12px;padding:10px 12px 10px 10px;border-radius:20px}
   .lk-th,.lk-main .lk-th{width:84px;height:84px;border-radius:14px}
-  .lk-ic{width:28px;height:28px;border-radius:9px;left:6px;bottom:6px}.lk-ic svg,.lk-ic img{width:16px;height:16px}
+
   .lk-tx{gap:3px}
   .lk-t{font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
   .lk-d{font-size:clamp(12px,3.45vw,14px);line-height:1.4;text-wrap:balance}
@@ -200,7 +200,7 @@ body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidd
 .rx-g small{position:absolute;bottom:18px;font-size:7px;color:#a9c4ff;letter-spacing:.1em;text-transform:uppercase}
 .rx-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#6ea8ff,transparent);box-shadow:0 0 10px #6ea8ff;animation:rxS 2.6s ease-in-out infinite alternate}
 @keyframes rxS{from{top:4px}to{top:150px}}
-@media (max-width:900px){.sc,.lk-main .sc{--k:.35;top:14px}.lk-ic{width:24px!important;height:24px!important;left:4px!important;bottom:4px!important;border-radius:7px!important}.lk-ic svg,.lk-ic img{width:14px!important;height:14px!important}}
+@media (max-width:900px){.sc,.lk-main .sc{--k:.35;top:14px}}
 @media (max-width:340px){.sc,.lk-main .sc{--k:.3;top:14px}}
 @media (prefers-reduced-motion:reduce){.sc *{animation:none!important;opacity:1!important}.rx-fg{stroke-dashoffset:13}}
 
@@ -228,6 +228,15 @@ body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidd
 .wa-float{z-index:50}
 @media (max-width:560px){.wa-float{right:max(14px,env(safe-area-inset-right,0px))!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}.wa-btn{width:56px;height:56px}.wa-tip{display:none}}
 .px-foot{padding-bottom:max(96px,env(safe-area-inset-bottom,0px))}
+
+/* cards genéricos: só ícone, sem cena */
+.lk{gap:16px;padding:16px 16px 16px 16px;min-height:88px}
+.lk>.lk-ic{position:relative;left:auto;bottom:auto;flex:none;width:56px;height:56px;border-radius:17px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 12px 24px -10px rgba(37,99,235,.8)}
+.lk>.lk-ic.is-brand{box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.lk>.lk-ic svg{width:26px;height:26px}
+.lk>.lk-ic img{width:28px;height:28px}
+.lk-main>.lk-ic{width:62px;height:62px}
+@media (max-width:560px){.lk{min-height:0;padding:14px 14px}.lk-d{min-height:2.9em}.lk>.lk-ic{width:48px;height:48px;border-radius:15px}.lk-main>.lk-ic{width:48px;height:48px}.lk>.lk-ic img{width:24px;height:24px}.lk>.lk-ic svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -252,22 +261,22 @@ body{margin:0;background:#000;color:#fff;font-family:var(--body);overflow-x:hidd
     <nav class="px-right" aria-label="Caminhos">
       <ul class="px-list">
         <li style="--i:0"><a class="lk lk-main" href="gestao-de-anuncios/">
-          <span class="lk-th"><span class="sc sc-ads" aria-hidden="true">  <span class="ad-post"><span class="ad-h"><i class="ad-av"></i><span><b>suaempresa</b><small>Patrocinado</small></span></span><span class="ad-img"><i class="ad-sun"></i><i class="ad-hill"></i><b class="ad-off">-30%</b></span><span class="ad-cta">Saiba mais<em>›</em></span></span>  <span class="ad-feed"><span class="ad-track"><span class="ad-nt"><i>💬</i>Nova mensagem</span><span class="ad-nt"><i>🛒</i>Novo pedido</span><span class="ad-nt"><i>❤️</i>+128 curtidas</span><span class="ad-nt"><i>📞</i>Nova ligação</span><span class="ad-nt"><i>💬</i>Nova mensagem</span><span class="ad-nt"><i>🛒</i>Novo pedido</span><span class="ad-nt"><i>❤️</i>+128 curtidas</span><span class="ad-nt"><i>📞</i>Nova ligação</span></span></span></span><span class="lk-ic is-brand"><img src="assets/ic-meta-v2.png" alt="" width="22" height="22"></span></span>
+          <span class="lk-ic is-brand"><img src="assets/ic-meta-v2.png" alt="" width="22" height="22"></span>
           <span class="lk-tx"><span class="lk-t">Gestão de <b>Anúncios</b><em class="lk-tag">Diagnóstico Grátis</em></span><span class="lk-d">Instagram e Facebook trazendo clientes todos os dias</span></span>
           <span class="lk-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
         <li style="--i:1"><a class="lk" href="funil-start/">
-          <span class="lk-th"><span class="sc sc-gg" aria-hidden="true">  <span class="gg-bar"><i class="gg-g">G</i><span class="gg-q"></span><i class="gg-caret"></i></span>  <span class="gg-list"><span class="gg-r me"><span class="gg-pin"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12Z" fill="#ef4444"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span><span><b>Sua Empresa</b><small>★★★★★ · Patrocinado</small></span><em>1º</em></span><span class="gg-more"><span class="gg-track"><span class="gg-r"><i></i><span><b></b><small></small></span></span><span class="gg-r"><i></i><span><b></b><small></small></span></span><span class="gg-r"><i></i><span><b></b><small></small></span></span><span class="gg-r"><i></i><span><b></b><small></small></span></span><span class="gg-r"><i></i><span><b></b><small></small></span></span><span class="gg-r"><i></i><span><b></b><small></small></span></span></span></span></span></span><span class="lk-ic is-brand"><img src="assets/ic-google-v2.png" alt="" width="20" height="20"></span></span>
+          <span class="lk-ic is-brand"><img src="assets/ic-google-v2.png" alt="" width="20" height="20"></span>
           <span class="lk-tx"><span class="lk-t"><b>Funil Start</b></span><span class="lk-d">Sua empresa em 1º no Google, sem mensalidade</span></span>
           <span class="lk-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
         <li style="--i:2"><a class="lk" href="projetos/">
-          <span class="lk-th"><span class="sc sc-pf" aria-hidden="true">  <span class="pf-win"><span class="pf-bar"><i></i><i></i><i></i><b></b></span><span class="pf-view"><span class="pf-strip"><span class="pg" style="--c1:#1e3a8a;--c2:#2563eb;--ac:#22c55e"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span><span class="pg" style="--c1:#7c2d12;--c2:#ea580c;--ac:#facc15"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span><span class="pg" style="--c1:#3b0764;--c2:#7c3aed;--ac:#22c55e"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span><span class="pg" style="--c1:#1e3a8a;--c2:#2563eb;--ac:#22c55e"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span><span class="pg" style="--c1:#7c2d12;--c2:#ea580c;--ac:#facc15"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span><span class="pg" style="--c1:#3b0764;--c2:#7c3aed;--ac:#22c55e"><span class="pg-nav"><i></i><b></b><b></b><b></b></span><span class="pg-hero"><b class="l1"></b><b class="l2"></b><b class="l3"></b><em></em></span><span class="pg-cards"><i></i><i></i><i></i></span><span class="pg-split"><i></i><span><b></b><b></b><b></b></span></span><span class="pg-cta"><b></b><em></em></span></span></span></span></span></span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="11" rx="2"/><path d="M17 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2"/><path d="M7 7h14"/></svg></span></span>
+          <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="11" rx="2"/><path d="M17 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2"/><path d="M7 7h14"/></svg></span>
           <span class="lk-tx"><span class="lk-t">Conheça nosso <b>Portfólio</b></span><span class="lk-d">Sites e landing pages que já colocamos no ar</span></span>
           <span class="lk-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
         <li style="--i:3"><a class="lk" href="https://movex.ag/diagnostico">
-          <span class="lk-th"><span class="sc sc-rx" aria-hidden="true">  <span class="rx-list"><span class="rx-i" style="--i:0"><i>✓</i>Google</span><span class="rx-i" style="--i:1"><i>✓</i>Site</span><span class="rx-i" style="--i:2"><i>✓</i>Instagram</span><span class="rx-i" style="--i:3"><i>✓</i>IAs</span></span>  <span class="rx-g"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" class="rx-bg"/><circle cx="40" cy="40" r="32" class="rx-fg" pathLength="100"/></svg><b class="rx-n"></b><small>nota</small></span>  <i class="rx-scan"></i></span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg></span></span>
+          <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg></span>
           <span class="lk-tx"><span class="lk-t">Raio-X <b>Movex</b><em class="lk-tag">Grátis</em></span><span class="lk-d">Veja como o Google e as IAs enxergam sua empresa</span></span>
           <span class="lk-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a></li>
