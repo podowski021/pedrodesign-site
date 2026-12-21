@@ -1899,6 +1899,23 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 #form .diag select{-webkit-appearance:none;appearance:none;padding-right:50px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9c8ea' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:18px 18px!important;text-overflow:ellipsis}
 #form .diag select option{color:#0b1a44;background:#fff}
 .lk-step.ok{background:transparent!important;box-shadow:none!important}
+/* frase final da seção "onde se perde": faixa com olho + botão */
+.punch-card{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:26px;max-width:1120px;margin:clamp(36px,4.5vw,52px) auto 0;padding:30px 34px;border-radius:28px;background:linear-gradient(120deg,#0b1f5c,#1340b8 60%,#1f56d8);box-shadow:0 40px 80px -46px rgba(19,64,184,.9)}
+.punch-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 120% at 0% 50%,rgba(94,242,157,.18),transparent 60%),radial-gradient(40% 100% at 100% 0%,rgba(140,196,255,.25),transparent 70%)}
+.punch-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);background-size:260% 100%;animation:pcSh 6s linear infinite}
+@keyframes pcSh{from{background-position:160% 0}to{background-position:-60% 0}}
+.pc-eye{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pc-eye svg{width:32px;height:32px;overflow:visible}
+.pc-eye .lid{transform-origin:12px 12px;animation:pcBlink 4.5s ease-in-out infinite}
+.pc-eye .pupil{fill:#5ef29d;stroke:none;transform-origin:12px 12px;animation:pcLook 4.5s ease-in-out infinite}
+@keyframes pcBlink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes pcLook{0%,40%{transform:translateX(0) scaleY(1)}48%{transform:scaleY(.1)}56%,70%{transform:translateX(-2.4px)}80%,92%{transform:translateX(2.4px)}100%{transform:translateX(0)}}
+.punch-card .gs-punch{margin:0!important;max-width:none;text-align:left;color:#fff!important;font-size:clamp(18px,1.7vw,22px)!important;line-height:1.45}
+.punch-card .gs-punch b{color:#fff!important;background:linear-gradient(transparent 58%,rgba(94,242,157,.55) 58%,rgba(94,242,157,.55) 92%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 2px}
+.pc-btn{white-space:nowrap;gap:10px}
+.pc-btn svg{width:18px;height:18px;flex:none}
+@media (max-width:860px){.punch-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:28px 22px;gap:18px}.punch-card .gs-punch{text-align:center}.pc-btn{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.punch-card::after,.pc-eye .lid,.pc-eye .pupil{animation:none}}
 </style>
 </head>
 <body>
@@ -1989,7 +2006,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
         <p>O problema quase nunca é <strong>só o anúncio.</strong> A venda se perde em <strong>algum ponto do caminho</strong>, e quase sempre em <strong>mais de um:</strong></p>
       </div>
       <ol class="lk-flow"><li class="lk-step" style="--i:0"><span class="lk-n">01</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l5 4V5.5l-5 4H4.5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><b>Anúncio</b><span>Criativo e comunicação fracos</span></li><li class="lk-step" style="--i:1"><span class="lk-n">02</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2.2 3 4.7"/></svg></span><b>Público</b><span>Muito clique, pouca intenção de compra</span></li><li class="lk-step" style="--i:2"><span class="lk-n">03</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><b>Página</b><span>Página que não converte</span></li><li class="lk-step" style="--i:3"><span class="lk-n">04</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 10h8"/></svg></span><b>Atendimento</b><span>O contato chega e esfria</span></li><li class="lk-step ok" style="--i:4"><span class="lk-n">05</span><span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Venda</b><span>O caminho inteiro funcionando</span></li></ol>
-      <p class="gs-punch">E o primeiro passo para corrigir é <b>enxergar.</b> É exatamente isso que o nosso <b>diagnóstico</b> faz.</p>
+      <div class="punch-card"><span class="pc-eye" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="lid" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle class="pupil" cx="12" cy="12" r="3.2"/></svg></span><p class="gs-punch">E o primeiro passo para corrigir é <b>enxergar.</b> É exatamente isso que o nosso <b>diagnóstico</b> faz.</p><a class="btn btn-primary btn-rg pc-btn" href="#form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M9 13.5l2 2 4-4"/></svg>Quero meu diagnóstico</a></div>
     </div>
   </section>
 
@@ -2466,7 +2483,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var sec = document.querySelector('.fs-prob'); if (!sec) return;
-  var groups = [['.gs-head > *'],['.x-head > *'],['.lk-flow > li'],['.gs-punch'],['.sol-txt > *','.sol-media'],['.ia-head > *','.ia-stage'],['.ia-list > .ia-c','.ia-cta'],['.st-tabs','.st-panels'],['.ab-txt > *'],['.ab-s'],['.hw-s'],['.pq-c'],['.dg-copy > *','.diag-box'],['.fq-head h2','.fq-head p','.fp'],['.fs-end .fe-sub','.fs-end .hero-ctas']];
+  var groups = [['.gs-head > *'],['.x-head > *'],['.lk-flow > li'],['.punch-card'],['.sol-txt > *','.sol-media'],['.ia-head > *','.ia-stage'],['.ia-list > .ia-c','.ia-cta'],['.st-tabs','.st-panels'],['.ab-txt > *'],['.ab-s'],['.hw-s'],['.pq-c'],['.dg-copy > *','.diag-box'],['.fq-head h2','.fq-head p','.fp'],['.fs-end .fe-sub','.fs-end .hero-ctas']];
   var els = [];
   groups.forEach(function(g){ var k = 0; g.forEach(function(sel){ [].forEach.call(document.querySelectorAll(sel), function(el){ el.style.setProperty('--d', (k++ * .12) + 's'); els.push(el); }); }); });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
