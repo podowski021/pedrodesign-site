@@ -1794,7 +1794,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 @media (max-width:560px){.pq-h{padding:22px 20px 18px}.pq-c ul{padding:4px 20px 10px!important}.pq-c li{font-size:15px!important;align-items:flex-start!important}.pq-t{font-size:18px!important}}
 
 /* DEPOIMENTOS: grade na cor neutra (sem azul) */
-.gs-fb .agp-fb{color:#0b1a44!important;stroke:rgba(11,26,68,.07)!important}
+.gs-fb .agp-fb{color:#0b1a44!important;stroke:rgba(11,26,68,.04)!important}
 .gs-fb::after,.gs-fb .fb-orb{display:none!important}
 
 /* COMO FUNCIONA: linha que enche com a rolagem e etapas acendendo */
@@ -1831,6 +1831,56 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 @media (max-width:900px){#form .diag{grid-template-columns:repeat(2,minmax(0,1fr))}#form .diag label[for="f-inv"]{grid-column:auto}#form .diag .btn{grid-column:1/-1}}
 @media (max-width:560px){#form .diag{grid-template-columns:minmax(0,1fr);padding:22px!important}#form .dg-list li{font-size:13px}}
 #form .diag select{font-weight:400;color:#cfdaf3}
+
+/* ONDE A VENDA SE PERDE: painel único com trilha */
+.lk-flow{gap:0!important;padding:34px 18px 30px!important;border-radius:30px;background:#fff;box-shadow:0 0 0 1px #e4e9f2,0 40px 80px -50px rgba(11,40,120,.45)}
+.lk-flow::before{display:block!important;content:"";position:absolute;left:10%;right:10%;top:64px;height:3px;border-radius:3px;background:#e6ebf4;z-index:0}
+.lk-flow::after{content:"";position:absolute;left:10%;right:10%;top:64px;height:3px;border-radius:3px;z-index:0;background:linear-gradient(90deg,transparent 0,#3d86ff 12%,transparent 24%) 0 0/250% 100%,linear-gradient(90deg,rgba(61,134,255,.35),rgba(34,197,94,.7));animation:lkTrack 3.2s linear infinite}
+@keyframes lkTrack{from{background-position:120% 0,0 0}to{background-position:-30% 0,0 0}}
+.lk-step{background:transparent!important;box-shadow:none!important;border-radius:22px;padding:0 14px 6px!important;gap:6px!important}
+.lk-step::after{display:none!important}
+.lk-step+.lk-step::before{content:"";position:absolute;left:0;top:96px;bottom:6px;width:1px;background:linear-gradient(#e6ebf4,transparent)}
+.lk-ic{order:-1;position:relative;z-index:1;width:62px!important;height:62px!important;border-radius:50%!important;box-shadow:0 0 0 6px #fff,0 0 0 7px #dbe5f7,0 14px 28px -12px rgba(37,99,235,.9)!important;transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.lk-ic svg{width:26px!important;height:26px!important}
+.lk-step:hover .lk-ic{transform:translateY(-3px) scale(1.06)}
+.lk-n{margin-top:14px;padding:3px 10px;border-radius:999px;background:#eef3fc;color:#5a6b90!important}
+.lk-step b{font-size:19px!important;color:#0b1a44}
+.lk-step>span:last-of-type{min-height:0!important;color:#5a6580!important}
+.lk-step.ok{background:linear-gradient(180deg,rgba(34,197,94,.10),rgba(34,197,94,0) 80%)!important;padding-top:0!important}
+.lk-step.ok .lk-ic{box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(34,197,94,.45),0 14px 28px -12px rgba(16,150,80,.9)!important}
+.lk-step.ok .lk-n{background:#dcfce7;color:#15803d!important}
+@media (max-width:980px){
+ .lk-flow{grid-template-columns:minmax(0,1fr)!important;max-width:560px!important;padding:26px 22px!important;gap:22px!important}
+ .lk-flow::before,.lk-flow::after{left:52px;right:auto;top:52px;bottom:52px;width:3px;height:auto}
+ .lk-flow::after{background:linear-gradient(180deg,transparent 0,#3d86ff 12%,transparent 24%) 0 0/100% 250%,linear-gradient(180deg,rgba(61,134,255,.35),rgba(34,197,94,.7));animation-name:lkTrackV}
+ .lk-step{display:grid!important;grid-template-columns:62px minmax(0,1fr);column-gap:18px;row-gap:2px;align-items:center!important;text-align:left!important;padding:0!important}
+ .lk-step+.lk-step::before{display:none}
+ .lk-ic{grid-row:1/span 3;align-self:center}
+ .lk-step .lk-n{display:inline-block!important;justify-self:start;margin:0}
+ .lk-step b{margin:0!important;flex:none}
+ .lk-step>span:last-of-type{padding:0!important;margin:0!important;flex-basis:auto}
+ .lk-step.ok{grid-column:auto!important;padding:12px 10px!important;margin:0 -10px;border-radius:18px}
+}
+@keyframes lkTrackV{from{background-position:0 120%,0 0}to{background-position:0 -30%,0 0}}
+@media (max-width:560px){.lk-ic{width:52px!important;height:52px!important}.lk-step{grid-template-columns:52px minmax(0,1fr)}.lk-flow::before,.lk-flow::after{left:47px}}
+@media (prefers-reduced-motion:reduce){.lk-flow::after{animation:none}}
+@media (max-width:980px){.lk-step>*:not(.lk-ic){grid-column:2!important;min-width:0}}
+#quem-somos .ab-cta{margin-top:0!important;padding-top:0!important}
+#quem-somos .ab-grid{row-gap:28px!important}
+#quem-somos .ab-stats{margin-bottom:0!important}
+/* Como funciona: tela "trava" enquanto a linha enche (computador e tablet deitado) */
+@media (min-width:981px) and (min-height:560px){
+ .gs-how{overflow:clip!important;height:260vh;padding-block:0!important}
+ .gs-how>.wrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+}
+/* Como funciona: mais respiro entre os textos */
+.hw{column-gap:32px!important;margin-top:clamp(48px,6vw,72px)!important}
+.hw-s{gap:0!important}
+.hw-s .hw-dot{margin-bottom:26px}
+.hw-s small{margin-bottom:10px}
+.hw-s h3{margin:0 0 12px!important;line-height:1.22!important}
+.hw-s p{margin:0!important;line-height:1.65!important}
+@media (max-width:980px){.hw{row-gap:34px!important}.hw-s .hw-dot{margin-bottom:0}.hw-s small{margin-bottom:6px}.hw-s h3{margin-bottom:8px!important}}
 </style>
 </head>
 <body>
@@ -2029,7 +2079,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
   </section>
 
   <!-- 09 DEPOIMENTOS -->
-  <section class="sec gs-fb" id="feedback" aria-labelledby="t-fb"><svg class="agp agp-fb" data-max=".16" aria-hidden="true"></svg><i class="fb-orb a" aria-hidden="true"></i><i class="fb-orb b" aria-hidden="true"></i>
+  <section class="sec gs-fb" id="feedback" aria-labelledby="t-fb"><svg class="agp agp-fb" data-max=".07" aria-hidden="true"></svg><i class="fb-orb a" aria-hidden="true"></i><i class="fb-orb b" aria-hidden="true"></i>
     <div class="wrap">
       <div class="gs-head">
         <h2 id="t-fb">Veja o que dizem <b>sobre a Movex</b></h2>
@@ -2645,7 +2695,7 @@ function layout(){var H=hw.getBoundingClientRect();var c=dots.map(function(d){va
  if(vert){line.style.left=(c[0].x-1)+'px';line.style.top=c[0].y+'px';line.style.width='2px';line.style.height=(c[c.length-1].y-c[0].y)+'px';pos=c.map(function(p){return (p.y-c[0].y)/(c[c.length-1].y-c[0].y)})}
  else{line.style.left=c[0].x+'px';line.style.top=(c[0].y-1)+'px';line.style.height='2px';line.style.width=(c[c.length-1].x-c[0].x)+'px';pos=c.map(function(p){return (p.x-c[0].x)/(c[c.length-1].x-c[0].x)})}
  tick()}
-function tick(){var r=hw.getBoundingClientRect(),vh=innerHeight;var start=vh*.82,end=vh*.38;var p=vert?(start-r.top)/((r.height)+(start-end)-r.height+r.height*.85):(start-r.top)/(start-end);
+var sec=hw.closest('section'),pin=matchMedia('(min-width:981px) and (min-height:560px)');function tick(){var r=hw.getBoundingClientRect(),vh=innerHeight,p;if(pin.matches&&!vert){var S=sec.getBoundingClientRect();p=(-S.top)/((S.height-vh)*.85)}else{var start=vh*.82,end=vh*.38;p=vert?(start-r.top)/(r.height*.85+(start-end)):(start-r.top)/(start-end)}
  p=Math.max(0,Math.min(1,p));line.style.setProperty('--p',p.toFixed(4));steps.forEach(function(s,i){s.classList.toggle('on',p>=pos[i]-0.001&&p>0)})}
 var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
 if(document.fonts)document.fonts.ready.then(layout);})();
