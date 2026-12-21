@@ -1759,6 +1759,78 @@ html.fb-lock{overflow:hidden}
 @keyframes ecoSpinR{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
 @keyframes ecoCR{from{rotate:0deg}to{rotate:-360deg}}
 @keyframes ecoCRr{from{rotate:0deg}to{rotate:360deg}}
+
+/* ===== PADRÃO ÚNICO DE TÍTULOS E SUBTÍTULOS (todas as seções, qualquer tela) ===== */
+section .fs-title.fs-title,header .fs-title.fs-title,.hero h1.fs-title,section h2#t-clientes,section h2#t-leak,section h2#t-diag,section h2#t-sol,section h2#t-ia,section h2#t-about,section h2#t-how,section h2#t-fb,section h2#t-pq,section h2#t-par,section h2#t-form,section h2#t-faq,section h2#t-end{font-size:clamp(19px,5.9vw,44px)!important;line-height:1.12!important;letter-spacing:-.03em!important;max-width:none!important;text-wrap:balance}
+section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#t-diag+p,section h2#t-sol+p,section h2#t-ia+p,section h2#t-about+p,section h2#t-fb+p,section h2#t-pq+p,section h2#t-form+p,section h2#t-faq+p,section h2#t-end+p,section .fs-end p.fe-sub,.fs-end p.fe-sub{font-size:18px!important;line-height:1.6!important}
+@media (max-width:760px){section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#t-diag+p,section h2#t-sol+p,section h2#t-ia+p,section h2#t-about+p,section h2#t-fb+p,section h2#t-pq+p,section h2#t-form+p,section h2#t-faq+p,section h2#t-end+p,section .fs-end p.fe-sub,.fs-end p.fe-sub{font-size:16px!important}}
+/* parcerias: título em cima, selos embaixo, centralizado */
+.par-band{flex-direction:column!important;justify-content:center!important;text-align:center;gap:18px!important}
+.par-row{justify-content:center!important}
+.lc-head{text-align:center}
+@media (min-width:981px) and (max-width:1200px){.hero .hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero .jr{justify-self:center}}
+
+/* PARA QUEM É: cards redesenhados */
+.pq-grid{gap:20px!important;align-items:stretch}
+.pq-c{position:relative;overflow:hidden;padding:0!important;border-radius:28px!important;background:linear-gradient(180deg,rgba(16,32,78,.85),rgba(8,17,44,.95))!important}
+.pq-c::before{content:"";position:absolute;inset:0 0 auto;height:140px;pointer-events:none}
+.pq-c.ok::before{background:radial-gradient(120% 100% at 0% 0%,rgba(34,197,94,.22),transparent 70%)}
+.pq-c.no::before{background:radial-gradient(120% 100% at 0% 0%,rgba(248,113,113,.14),transparent 70%)}
+.pq-c.ok{box-shadow:inset 0 0 0 1.5px rgba(63,213,133,.5),0 40px 80px -40px rgba(34,197,94,.55)!important}
+.pq-c.no{box-shadow:inset 0 0 0 1px rgba(150,190,255,.14)!important}
+.pq-h{position:relative;display:flex;align-items:center;gap:14px;padding:26px 30px 22px;border-bottom:1px solid rgba(160,195,255,.12)}
+.pq-hic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px}
+.pq-hic svg{width:24px;height:24px}
+.pq-c.ok .pq-hic{color:#fff;background:linear-gradient(145deg,#34d17c,#109650);box-shadow:0 12px 26px -10px rgba(34,197,94,.9)}
+.pq-c.no .pq-hic{color:#ff9a9a;background:rgba(248,113,113,.12);box-shadow:inset 0 0 0 1px rgba(248,113,113,.3)}
+.pq-t{font-size:20px!important;font-weight:500!important;color:#fff;line-height:1.2}
+.pq-t b{font-weight:800}
+.pq-c.ok .pq-t b{color:#5ef29d}.pq-c.no .pq-t b{color:#ff9a9a}
+.pq-c ul{position:relative;margin:0!important;padding:8px 30px 14px!important;gap:0!important}
+.pq-c li{padding:16px 0;font-size:16px!important;color:#dbe5fb!important;align-items:center!important}
+.pq-c li+li{border-top:1px dashed rgba(160,195,255,.14)}
+.pq-c.no li{color:#aebbd8!important}
+.pq-ic{width:28px!important;height:28px!important}
+@media (max-width:560px){.pq-h{padding:22px 20px 18px}.pq-c ul{padding:4px 20px 10px!important}.pq-c li{font-size:15px!important;align-items:flex-start!important}.pq-t{font-size:18px!important}}
+
+/* DEPOIMENTOS: grade na cor neutra (sem azul) */
+.gs-fb .agp-fb{color:#0b1a44!important;stroke:rgba(11,26,68,.07)!important}
+.gs-fb::after,.gs-fb .fb-orb{display:none!important}
+
+/* COMO FUNCIONA: linha que enche com a rolagem e etapas acendendo */
+.hw::before{display:none!important}
+.hw-line{position:absolute;z-index:0;pointer-events:none;border-radius:2px;background:rgba(160,195,255,.16)}
+.hw-line b{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3d86ff,#22c55e);box-shadow:0 0 12px rgba(61,134,255,.7);transform-origin:left center;transform:scaleX(var(--p,0))}
+.hw-line.v b{background:linear-gradient(180deg,#3d86ff,#22c55e);transform-origin:center top;transform:scaleY(var(--p,0))}
+.hw-s{z-index:1}
+.hw.js .hw-dot{background:#0a1638!important;box-shadow:0 0 0 1px rgba(160,195,255,.25),0 0 0 6px rgba(61,134,255,.06)!important;transition:background .45s,box-shadow .45s,transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.hw.js .hw-dot i{opacity:.45;transition:opacity .45s}
+.hw.js .hw-s>small,.hw.js .hw-s>h3,.hw.js .hw-s>p{opacity:.28;transform:translateY(6px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.hw.js .hw-s.on .hw-dot{background:linear-gradient(145deg,#3d86ff,#1f56d8)!important;box-shadow:0 0 0 1px rgba(160,195,255,.5),0 0 0 7px rgba(61,134,255,.22),0 0 28px rgba(61,134,255,.6)!important;transform:scale(1.08)}
+.hw.js .hw-s.on:last-child .hw-dot{background:linear-gradient(145deg,#34d17c,#109650)!important;box-shadow:0 0 0 1px rgba(110,240,170,.5),0 0 0 7px rgba(34,197,94,.22),0 0 30px rgba(34,197,94,.65)!important}
+.hw.js .hw-s.on .hw-dot i{opacity:1}
+.hw.js .hw-s.on>small,.hw.js .hw-s.on>h3,.hw.js .hw-s.on>p{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hw.js .hw-s>*{opacity:1!important;transform:none!important}}
+
+/* FORMULÁRIO NA HORIZONTAL */
+#form .diag-grid{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;max-width:1120px;margin-inline:auto}
+#form .dg-copy{text-align:center}
+#form .dg-list{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px!important;margin:0 auto!important}
+#form .dg-list li{align-items:center!important;gap:9px;padding:9px 16px 9px 10px;border-radius:999px;font-size:14px;font-weight:600;color:#dbe5fb;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(160,195,255,.18)}
+#form .dg-list svg{width:20px;height:20px;background:#22c55e}
+#form .diag-box{position:relative;border-radius:28px;padding:1.5px;background:linear-gradient(135deg,rgba(94,242,157,.55),rgba(61,134,255,.5) 45%,rgba(160,195,255,.12));box-shadow:0 50px 100px -50px rgba(37,99,235,.9)}
+#form .diag{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px!important;padding:34px!important;border-radius:27px!important;background:linear-gradient(160deg,#0f2160,#081236)!important;box-shadow:none!important}
+#form .diag .two{display:contents}
+#form .diag label{font-size:13.5px;color:#b9c8ea}
+#form .diag input,#form .diag select{height:52px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.06);border-color:rgba(160,195,255,.2)}
+#form .diag label[for="f-inv"]{grid-column:span 2}
+#form .diag .btn{align-self:end;height:52px;margin:0!important;white-space:nowrap}
+#form .diag .f-err,#form .diag .f-note{grid-column:1/-1;margin:0;text-align:center}
+#form .diag .f-note{font-size:13px;color:#8fa3cf}
+#form .diag-ok{border-radius:27px}
+@media (max-width:900px){#form .diag{grid-template-columns:repeat(2,minmax(0,1fr))}#form .diag label[for="f-inv"]{grid-column:auto}#form .diag .btn{grid-column:1/-1}}
+@media (max-width:560px){#form .diag{grid-template-columns:minmax(0,1fr);padding:22px!important}#form .dg-list li{font-size:13px}}
+#form .diag select{font-weight:400;color:#cfdaf3}
 </style>
 </head>
 <body>
@@ -2007,8 +2079,8 @@ html.fb-lock{overflow:hidden}
     <div class="wrap">
       <div class="gs-head"><h2 id="t-pq">A Movex é <b>para você se…</b></h2></div>
       <div class="pq-grid">
-        <div class="pq-c ok"><span class="pq-t">É para você se:</span><ul><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Sua empresa já vende e quer crescer com previsibilidade</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Você quer entender quanto cada real investido em anúncio devolve</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Você busca um parceiro estratégico, não só alguém para "subir anúncio"</li></ul></div>
-        <div class="pq-c no"><span class="pq-t">…e não é para você se:</span><ul><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você procura resultado da noite para o dia</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você não está disposto a investir em mídia de forma consistente</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você não consegue investir em anúncios, no mínimo, o mesmo valor da gestão</li></ul></div>
+        <div class="pq-c ok"><div class="pq-h"><span class="pq-hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pq-t">É para <b>você</b> se:</span></div><ul><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Sua empresa já vende e quer crescer com previsibilidade</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Você quer entender quanto cada real investido em anúncio devolve</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Você busca um parceiro estratégico, não só alguém para "subir anúncio"</li></ul></div>
+        <div class="pq-c no"><div class="pq-h"><span class="pq-hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span><span class="pq-t">…e <b>não é</b> para você se:</span></div><ul><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você procura resultado da noite para o dia</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você não está disposto a investir em mídia de forma consistente</li><li><span class="pq-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Você não consegue investir em anúncios, no mínimo, o mesmo valor da gestão</li></ul></div>
       </div>
     </div>
   </section>
@@ -2562,6 +2634,21 @@ html.fb-lock{overflow:hidden}
 /* mantém as etiquetas da órbita sempre na horizontal: sincroniza giro do anel e contra-giro das etiquetas */
 (function(){function sync(){try{var a=document.getAnimations().filter(function(x){return /^eco(Spin|CR)/.test(x.animationName||'')});a.forEach(function(x){x.startTime=0})}catch(e){}}
 window.addEventListener('load',sync);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});setTimeout(sync,1500);})();
+</script>
+<script>
+/* Como funciona: progresso pela rolagem */
+(function(){var hw=document.querySelector('.hw');if(!hw)return;var steps=[].slice.call(hw.querySelectorAll('.hw-s'));var dots=steps.map(function(s){return s.querySelector('.hw-dot')});
+var line=document.createElement('i');line.className='hw-line';line.setAttribute('aria-hidden','true');line.innerHTML='<b></b>';hw.insertBefore(line,hw.firstChild);hw.classList.add('js');
+var pos=[],vert=false;
+function layout(){var H=hw.getBoundingClientRect();var c=dots.map(function(d){var r=d.getBoundingClientRect();return {x:r.left+r.width/2-H.left,y:r.top+r.height/2-H.top}});
+ vert=Math.abs(c[c.length-1].x-c[0].x)<10;line.classList.toggle('v',vert);
+ if(vert){line.style.left=(c[0].x-1)+'px';line.style.top=c[0].y+'px';line.style.width='2px';line.style.height=(c[c.length-1].y-c[0].y)+'px';pos=c.map(function(p){return (p.y-c[0].y)/(c[c.length-1].y-c[0].y)})}
+ else{line.style.left=c[0].x+'px';line.style.top=(c[0].y-1)+'px';line.style.height='2px';line.style.width=(c[c.length-1].x-c[0].x)+'px';pos=c.map(function(p){return (p.x-c[0].x)/(c[c.length-1].x-c[0].x)})}
+ tick()}
+function tick(){var r=hw.getBoundingClientRect(),vh=innerHeight;var start=vh*.82,end=vh*.38;var p=vert?(start-r.top)/((r.height)+(start-end)-r.height+r.height*.85):(start-r.top)/(start-end);
+ p=Math.max(0,Math.min(1,p));line.style.setProperty('--p',p.toFixed(4));steps.forEach(function(s,i){s.classList.toggle('on',p>=pos[i]-0.001&&p>0)})}
+var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
+if(document.fonts)document.fonts.ready.then(layout);})();
 </script>
 </body>
 </html>
