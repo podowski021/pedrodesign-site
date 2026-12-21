@@ -1924,6 +1924,19 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
  .fb-thumbs>*{flex:0 0 clamp(150px,42vw,210px);scroll-snap-align:center}
 }
 @media (max-width:560px){.pc-br{display:none}}
+/* Como funciona: mesma quantidade de linhas em todas as etapas (computador) */
+@media (min-width:981px){
+ .hw{column-gap:22px!important}
+ .hw-s{padding:0!important}
+ .hw-s h3{letter-spacing:-.03em!important}
+ #como-funciona .hw-s h3{font-size:17px!important;min-height:calc(2em * 1.22);text-wrap:wrap!important;max-width:none!important}
+ .hw-s p{max-width:none!important;text-wrap:wrap!important}
+ #como-funciona .hw-s p{font-size:14px!important;min-height:calc(3em * 1.65)}
+}
+@media (max-width:980px){.hw-br{display:none}}
+@media (min-width:981px) and (max-width:1150px){#como-funciona .hw-s h3{font-size:14px!important}#como-funciona .hw-s p{font-size:13px!important;min-height:calc(4em * 1.65)!important}}
+@media (max-width:560px){section .fs-title.fs-title,header .fs-title.fs-title,.hero h1.fs-title,section h2#t-clientes,section h2#t-leak,section h2#t-diag,section h2#t-sol,section h2#t-ia,section h2#t-about,section h2#t-how,section h2#t-fb,section h2#t-pq,section h2#t-par,section h2#t-form,section h2#t-faq,section h2#t-end{font-size:clamp(21px,6.8vw,44px)!important}section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#t-diag+p,section h2#t-sol+p,section h2#t-ia+p,section h2#t-about+p,section h2#t-fb+p,section h2#t-pq+p,section h2#t-form+p,section h2#t-faq+p,section h2#t-end+p,section .fs-end p.fe-sub,.fs-end p.fe-sub{font-size:14.5px!important;line-height:1.55!important}}
+@media (max-width:980px){.lk-flow .lk-step{column-gap:26px!important;-webkit-column-gap:26px!important}.lk-step>*:not(.lk-ic){margin-left:0!important}}
 </style>
 </head>
 <body>
@@ -2117,7 +2130,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
       <div class="gs-head gs-head-d">
         <h2 id="t-how">Do diagnóstico à <b>máquina de vendas.</b></h2>
       </div>
-      <ol class="hw"><li class="hw-s" style="--i:0"><span class="hw-dot"><i>1</i></span><small>Etapa 01</small><h3>Diagnóstico estratégico gratuito</h3><p>Apresentamos o plano de ação em uma reunião. O PDF é seu.</p></li><li class="hw-s" style="--i:1"><span class="hw-dot"><i>2</i></span><small>Etapa 02</small><h3>Escolha das soluções</h3><p>Definimos juntos o que implementar primeiro, sem pacote pronto.</p></li><li class="hw-s" style="--i:2"><span class="hw-dot"><i>3</i></span><small>Etapa 03</small><h3>Implementação</h3><p>Campanhas, criativos, páginas e tecnologia no ar.</p></li><li class="hw-s" style="--i:3"><span class="hw-dot"><i>4</i></span><small>Etapa 04</small><h3>Acompanhamento</h3><p>Cortamos o que não vende e reforçamos o que traz cliente.</p></li><li class="hw-s" style="--i:4"><span class="hw-dot"><i>5</i></span><small>Etapa 05</small><h3>Escala</h3><p>Com o caminho validado, aumentamos o investimento com previsibilidade.</p></li></ol>
+      <ol class="hw"><li class="hw-s" style="--i:0"><span class="hw-dot"><i>1</i></span><small>Etapa 01</small><h3>Diagnóstico <br class="hw-br">estratégico gratuito</h3><p>Apresentamos o plano de ação em uma reunião. O PDF é seu.</p></li><li class="hw-s" style="--i:1"><span class="hw-dot"><i>2</i></span><small>Etapa 02</small><h3>Escolha das soluções</h3><p>Definimos juntos o que implementar primeiro, sem pacote pronto.</p></li><li class="hw-s" style="--i:2"><span class="hw-dot"><i>3</i></span><small>Etapa 03</small><h3>Implementação</h3><p>Campanhas, criativos, páginas e tecnologia no ar.</p></li><li class="hw-s" style="--i:3"><span class="hw-dot"><i>4</i></span><small>Etapa 04</small><h3>Acompanhamento</h3><p>Cortamos o que não vende e reforçamos o que traz cliente.</p></li><li class="hw-s" style="--i:4"><span class="hw-dot"><i>5</i></span><small>Etapa 05</small><h3>Escala</h3><p>Com o caminho validado, aumentamos o investimento com previsibilidade.</p></li></ol>
     </div>
   </section>
 
