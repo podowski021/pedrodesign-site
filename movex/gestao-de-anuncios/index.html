@@ -1750,6 +1750,15 @@ html.fb-lock{overflow:hidden}
 @media (max-width:980px){.lc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.lc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px!important}.lc-item{height:44px}}
 @media (max-width:560px){#onde-perde h2,#diagnostico h2,#solucoes h2,#ia h2,#quem-somos h2,#como-funciona h2,#feedback h2,#para-quem h2,#form h2,#duvidas h2,.fs-end h2{font-size:clamp(19px,5.9vw,56px)!important}}
+
+/* órbita compatível com Safari/iPhone: sem variável dentro da animação; etiqueta no tamanho do texto */
+.eco-o>span,.eco-i>span{width:max-content;transform:rotate(calc(-1 * var(--a)))!important;translate:-50% -50%;animation-name:ecoCR!important}
+.eco-i>span{animation-name:ecoCRr!important}
+.eco-lg{flex:none}
+.eco-ring.i{animation-name:ecoSpinR!important;animation-direction:normal!important}
+@keyframes ecoSpinR{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes ecoCR{from{rotate:0deg}to{rotate:-360deg}}
+@keyframes ecoCRr{from{rotate:0deg}to{rotate:360deg}}
 </style>
 </head>
 <body>
@@ -2548,6 +2557,11 @@ html.fb-lock{overflow:hidden}
   gx.querySelectorAll('.gx-tab').forEach(function(t){ t.addEventListener('click', function(){ clear(); set(t.getAttribute('data-s')); timers.push(setTimeout(cycle, 9000)); }); });
   if (reduce) set('depois'); else cycle();
 })();
+</script>
+<script>
+/* mantém as etiquetas da órbita sempre na horizontal: sincroniza giro do anel e contra-giro das etiquetas */
+(function(){function sync(){try{var a=document.getAnimations().filter(function(x){return /^eco(Spin|CR)/.test(x.animationName||'')});a.forEach(function(x){x.startTime=0})}catch(e){}}
+window.addEventListener('load',sync);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});setTimeout(sync,1500);})();
 </script>
 </body>
 </html>
