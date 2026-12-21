@@ -2427,7 +2427,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 /* ===== FORMULÁRIO: configuração =====
    MX_WEBHOOK: cole aqui a URL do webhook (n8n, Make, Zapier, CRM...). Recebe um POST em JSON.
    MX_BACKUP: cópia de segurança dos pedidos (painel do Pedro). Pode deixar vazio se não quiser. */
-var MX_WEBHOOK = '';
+var MX_WEBHOOK = 'https://app.movex.ag/api/crm/formulario/f1a3dd589efdad0ee97a62c86076e8e3';
 var MX_BACKUP = '/painel/api.php?a=movexlead';
 function utm(){
   var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'], o = {};
@@ -2469,10 +2469,15 @@ utm();
         .then(function(r){ if (!r.ok) throw 0; return r; })
         .catch(function(){ if (same) throw 0; return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }); });
     }
+    function postCRM(url){
+      var fd = new URLSearchParams(), alias = { nome: ['Nome completo'], wpp: ['whatsapp','telefone','WhatsApp (com DDD)'], email: ['Email'], empresa: ['Nome da Empresa'], insta: ['instagram','Instagram'], fat: ['faturamento','Selecione o Faturamento Mensal'], inv: ['investimento','Quanto investe em anúncios atualmente?'] };
+      for (var k in data) { fd.append(k, data[k]); (alias[k] || []).forEach(function(a){ fd.append(a, data[k]); }); }
+      return fetch(url, { method: 'POST', mode: 'no-cors', body: fd, keepalive: true });
+    }
     var urls = [MX_WEBHOOK, MX_BACKUP].filter(Boolean), done = false, fails = 0;
     function win(){ if (done) return; done = true; f.hidden = true; ok.hidden = false; ok.focus(); try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_diagnostico' }); if (window.fbq) fbq('track', 'Lead'); } catch(e) {} }
     function lose(){ if (++fails < urls.length || done) return; btn.disabled = false; btn.textContent = 'Quero meu diagnóstico'; err.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou escreva para contato@movex.ag.'; err.hidden = false; }
-    urls.forEach(function(u){ post(u).then(win, lose); });
+    urls.forEach(function(u){ (u === MX_WEBHOOK ? postCRM(u) : post(u)).then(win, lose); });
   });
 })();(function(){
   var tabs=[].slice.call(document.querySelectorAll('.st-tab')), pans=[].slice.call(document.querySelectorAll('.st-panel'));
