@@ -1937,6 +1937,30 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 @media (min-width:981px) and (max-width:1150px){#como-funciona .hw-s h3{font-size:14px!important}#como-funciona .hw-s p{font-size:13px!important;min-height:calc(4em * 1.65)!important}}
 @media (max-width:560px){section .fs-title.fs-title,header .fs-title.fs-title,.hero h1.fs-title,section h2#t-clientes,section h2#t-leak,section h2#t-diag,section h2#t-sol,section h2#t-ia,section h2#t-about,section h2#t-how,section h2#t-fb,section h2#t-pq,section h2#t-par,section h2#t-form,section h2#t-faq,section h2#t-end{font-size:clamp(21px,6.8vw,44px)!important}section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#t-diag+p,section h2#t-sol+p,section h2#t-ia+p,section h2#t-about+p,section h2#t-fb+p,section h2#t-pq+p,section h2#t-form+p,section h2#t-faq+p,section h2#t-end+p,section .fs-end p.fe-sub,.fs-end p.fe-sub{font-size:14.5px!important;line-height:1.55!important}}
 @media (max-width:980px){.lk-flow .lk-step{column-gap:26px!important;-webkit-column-gap:26px!important}.lk-step>*:not(.lk-ic){margin-left:0!important}}
+@media (max-width:980px){#como-funciona .hw-s{column-gap:26px!important;-webkit-column-gap:26px!important}}
+@media (max-width:560px){.ia-stage .eco{width:calc(100% - 120px)!important;max-width:300px;margin-block:30px!important;transform:none!important}}
+@media (max-width:560px){#form .dg-list{flex-direction:column;align-items:stretch!important}#form .dg-list li{border-radius:14px;padding:10px 14px}}
+/* FORMULÁRIO: texto à esquerda, formulário à direita */
+#form .diag-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:clamp(32px,5vw,64px)!important;align-items:center!important;max-width:1180px}
+#form .dg-copy{order:0!important;text-align:left!important}
+#form .diag-box{order:0!important}
+#form .dg-copy h2{text-align:left;margin:0;text-wrap:pretty!important}
+#form .dg-copy h2 em{display:inline!important;font-style:normal;color:#5ef29d}
+#form .dg-copy h2+p{margin:18px 0 0;max-width:46ch;color:#b9c8ea;text-align:left}
+#form .dg-list{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;margin:28px 0 0!important}
+#form .diag{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#form .diag label[for="f-nome"],#form .diag label[for="f-fat"],#form .diag label[for="f-inv"],#form .diag .btn{grid-column:1/-1!important}
+@media (max-width:1060px){#form .diag-grid{grid-template-columns:minmax(0,1fr)!important}#form .dg-copy,#form .dg-copy h2,#form .dg-copy h2+p{text-align:center!important;margin-inline:auto}#form .dg-list{align-items:stretch!important;max-width:520px;margin-inline:auto!important}}
+@media (max-width:560px){#form .diag{grid-template-columns:minmax(0,1fr)!important}}
+
+/* PARA QUEM É: card verde mais leve (fundo escuro, borda verde animada) */
+.pq-c.ok::after{background:linear-gradient(180deg,#0f2a3c,#0a1a3a 60%,#08142f)!important;animation:none!important}
+.pq-c.ok .pq-hic{background:linear-gradient(145deg,#34d17c,#109650)!important;color:#fff!important}
+.pq-c.ok .pq-t b{color:#5ef29d!important;text-decoration:none}
+.pq-c.ok .pq-h{border-bottom-color:rgba(94,242,157,.18)}
+.pq-c.ok li{color:#dbe5fb!important}
+.pq-c.ok li+li{border-top-color:rgba(94,242,157,.16)!important}
+.pq-c.ok .pq-ic{background:rgba(34,197,94,.16)!important;color:#5ef29d!important}
 </style>
 </head>
 <body>
@@ -2206,10 +2230,9 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 
   <!-- 12 FORMULÁRIO -->
   <section class="sec gs-form" id="form" aria-labelledby="t-form">
-    <div class="wrap"><div class="x-head"><h2 id="t-form">Receba seu diagnóstico estratégico de <b>R$&nbsp;5.000</b> <em><b>sem custo.</b></em></h2>
-        <p>Preencha os dados abaixo. Nossa equipe analisa a sua empresa e entra em contato pelo WhatsApp para agendar a apresentação do diagnóstico.</p></div></div>
     <div class="wrap diag-grid">
-      <div class="dg-copy">
+      <div class="dg-copy"><h2 id="t-form">Receba seu diagnóstico estratégico de <b>R$&nbsp;5.000</b> <em><b>sem custo.</b></em></h2>
+        <p>Preencha os dados abaixo. Nossa equipe analisa a sua empresa e entra em contato pelo WhatsApp para agendar a apresentação do diagnóstico.</p>
         
         <ul class="dg-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plano de ação em PDF, seu mesmo que não feche com a gente</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Análise feita por especialistas em performance</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sigilo absoluto dos seus dados</li></ul>
       </div>
