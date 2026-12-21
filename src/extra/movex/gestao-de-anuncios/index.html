@@ -15,7 +15,7 @@
 <link rel="icon" href="../assets/favicon-movex-v1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Movex","url":"https://movex.ag","email":"contato@movex.ag","address":{"@type":"PostalAddress","addressLocality":"Cascavel","addressRegion":"PR","addressCountry":"BR"},"areaServed":"BR","sameAs":["https://www.instagram.com/movex.ag/","https://www.youtube.com/@ezemovex"]}</script>
 <script src="/apresentacao/assets/pd-visitas-v2.js" defer></script>
 <style>
@@ -1917,6 +1917,12 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 @media (max-width:860px){.punch-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:28px 22px;gap:18px}.punch-card .gs-punch{text-align:center}.pc-btn{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.punch-card::after,.pc-eye .lid,.pc-eye .pupil{animation:none}}
 .pq-ic{width:34px!important;height:34px!important;border-radius:11px!important}.pq-ic svg{width:17px!important;height:17px!important}
+/* depoimentos: carrossel arrastável em telas menores (sem card sobrando) */
+@media (max-width:1100px){
+ .fb-thumbs{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(16px,calc((100vw - 100%)/2)) 14px;margin-inline:calc(50% - 50vw)!important;max-width:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .fb-thumbs::-webkit-scrollbar{display:none}
+ .fb-thumbs>*{flex:0 0 clamp(150px,42vw,210px);scroll-snap-align:center}
+}
 </style>
 </head>
 <body>
@@ -2270,7 +2276,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
   <section class="fs-end" aria-labelledby="t-end"><span class="fe-spot" aria-hidden="true"></span>
     <div class="hero-bg" data-velaris data-bg="#000000" data-colors="#5b93f0,#1f56d8,#0a2470,#000000" data-speed="1.6" data-grain="0.3" data-sharp="1.7" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 id="t-end">Descubra onde o seu <b>dinheiro</b> <em>está <b>se perdendo.</b></em></h2>
+      <h2 id="t-end">Descubra onde o seu <b>dinheiro</b> está <em><b>se perdendo.</b></em></h2>
       <p class="fe-sub">Diagnóstico de <b>R$&nbsp;5.000</b>, sem custo e sem compromisso.</p>
       <div class="hero-ctas"><a class="btn btn-primary btn-rg" href="#form">Quero meu diagnóstico estratégico gratuito <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
