@@ -1241,13 +1241,20 @@ html,body{overflow-x:clip}
 .lc-item[hidden]{display:none!important}
 @media (max-width:980px){.lc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.lc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px!important}.lc-item{height:44px}}
+
+/* tamanhos padronizados (títulos e subtítulos) */
+#t-prob,#t-sol,#t-faq,#t-end,#t-ideal{font-size:clamp(21px,6.6vw,56px)!important;line-height:1.06!important;letter-spacing:-.03em!important}
+#t-prob+p,#t-sol+p,#t-faq+p,#t-end+p,.fs-end .fe-sub{font-size:18px!important;line-height:1.6!important}
+@media (max-width:760px){#t-prob+p,#t-sol+p,#t-faq+p,#t-end+p,.fs-end .fe-sub{font-size:16px!important}}
+@media (max-width:560px){.hero .fs-title,.prob-h{text-wrap:wrap!important}.hero .fs-title em{display:inline!important}.prob-h{max-width:none!important}.prob-h b,.prob-h em,.fs-end h2 b,.fs-end h2 em{white-space:normal!important}.hero .fs-title .m-br{display:none}.hero .fs-title{font-size:clamp(19px,5.9vw,29px)!important}#t-prob,#t-sol,#t-faq,#t-end,#t-ideal{font-size:clamp(19px,5.9vw,56px)!important}.hero .fs-title em,.hero .fs-title b{white-space:normal!important}a.btn-rg{white-space:normal!important;text-align:center;max-width:100%}}
+.gx{overflow:hidden}
 </style>
 </head>
 <body>
 
 <header class="site-header" data-tone="light">
   <div class="hdr">
-    <a class="logo-pill" href="#topo" aria-label="Movex, início"><img class="logo-b" src="../assets/movex-logo-azul-v1.png" alt="movex"><img class="logo-w" src="../assets/movex-logo-branco-v1.png" alt="movex"></a>
+    <a class="logo-pill" href="../" aria-label="Movex, página de links"><img class="logo-b" src="../assets/movex-logo-azul-v1.png" alt="movex"><img class="logo-w" src="../assets/movex-logo-branco-v1.png" alt="movex"></a>
     <nav class="hnav" id="hnav" aria-label="Seções">
       <span class="hnav-pill" aria-hidden="true"></span>
       <a class="hnav-item" href="#topo" aria-current="page"><span class="hnav-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5h4v5Z"/></svg></span><span class="hnav-label">Início</span></a>
