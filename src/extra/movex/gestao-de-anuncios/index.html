@@ -1881,6 +1881,23 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 .hw-s h3{margin:0 0 12px!important;line-height:1.22!important}
 .hw-s p{margin:0!important;line-height:1.65!important}
 @media (max-width:980px){.hw{row-gap:34px!important}.hw-s .hw-dot{margin-bottom:0}.hw-s small{margin-bottom:6px}.hw-s h3{margin-bottom:8px!important}}
+/* PARA QUEM É: card da esquerda todo verde, com a mesma animação dos botões, sem sombra */
+.pq-c.ok{isolation:isolate;background:transparent!important;box-shadow:none!important}
+.pq-c.ok::before{content:""!important;position:absolute;inset:0!important;height:auto!important;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--r),#109650 0%,#109650 55%,#22c46c 70%,#7ef0ad 82%,#e6fff0 88%,#7ef0ad 92%,#22c46c 96%,#109650 100%)!important;animation:rgSpin 3.4s linear infinite}
+.pq-c.ok::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:26px;background:linear-gradient(90deg,#14a656 0%,#18b05d 10%,#2fc775 25%,#18b05d 40%,#14a656 50%,#18b05d 60%,#2fc775 75%,#18b05d 90%,#14a656 100%);background-size:200% 100%;animation:goldShine 6s linear infinite}
+.pq-c.ok .pq-h{border-bottom-color:rgba(255,255,255,.22)}
+.pq-c.ok .pq-hic{background:#fff!important;color:#109650!important;box-shadow:0 10px 22px -12px rgba(0,0,0,.45)!important}
+.pq-c.ok .pq-t,.pq-c.ok .pq-t b{color:#fff!important}
+.pq-c.ok .pq-t b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pq-c.ok li{color:#fff!important}
+.pq-c.ok li+li{border-top-color:rgba(255,255,255,.25)!important}
+.pq-c.ok .pq-ic{background:#fff!important;color:#109650!important}
+@media (prefers-reduced-motion:reduce){.pq-c.ok::before,.pq-c.ok::after{animation:none}}
+#form .dg-copy{order:2}
+#form .diag-box{order:1}
+#form .dg-list li{font-size:13.5px}
+#form .diag select{-webkit-appearance:none;appearance:none;padding-right:50px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9c8ea' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:18px 18px!important;text-overflow:ellipsis}
+#form .diag select option{color:#0b1a44;background:#fff}
 </style>
 </head>
 <body>
