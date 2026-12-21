@@ -173,7 +173,7 @@ if ($a === 'movexlead') {
     $b = body();
     $cut = fn($s, $n) => mb_substr(trim((string)($s ?? '')), 0, $n);
     $f = [];
-    foreach (['nome' => 120, 'wpp' => 40, 'email' => 160, 'empresa' => 160, 'insta' => 80, 'fat' => 60, 'inv' => 60, 'origem' => 80] as $k => $n) $f[$k] = $cut($b[$k] ?? '', $n);
+    foreach (['nome' => 120, 'wpp' => 40, 'email' => 160, 'empresa' => 160, 'insta' => 80, 'fat' => 60, 'inv' => 60, 'origem' => 80, 'pagina' => 300, 'referrer' => 300, 'utm_source' => 120, 'utm_medium' => 120, 'utm_campaign' => 200, 'utm_content' => 200, 'utm_term' => 200, 'gclid' => 200, 'fbclid' => 200] as $k => $n) $f[$k] = $cut($b[$k] ?? '', $n);
     if ($f['nome'] === '' || strlen(preg_replace('/\D/', '', $f['wpp'])) < 10) out(['error' => 'Preencha nome e WhatsApp'], 400);
     $id = new_id();
     jmod("$dir/movex-leads.json", function (&$d) use ($id, $f) {
@@ -181,7 +181,7 @@ if ($a === 'movexlead') {
     });
     $cfg = mail_cfg();
     if (!empty($cfg['pass'])) {
-        $txt = "Novo pedido de diagnóstico pela página da Movex\n\nNome: {$f['nome']}\nWhatsApp: {$f['wpp']}\nE-mail: " . ($f['email'] ?: '-') . "\nEmpresa: " . ($f['empresa'] ?: '-') . "\nInstagram: " . ($f['insta'] ?: '-') . "\nFaturamento mensal: " . ($f['fat'] ?: '-') . "\nInvestimento em anúncios: " . ($f['inv'] ?: '-') . "\nPágina: " . ($f['origem'] ?: '-');
+        $txt = "Novo pedido de diagnóstico pela página da Movex\n\nNome: {$f['nome']}\nWhatsApp: {$f['wpp']}\nE-mail: " . ($f['email'] ?: '-') . "\nEmpresa: " . ($f['empresa'] ?: '-') . "\nInstagram: " . ($f['insta'] ?: '-') . "\nFaturamento mensal: " . ($f['fat'] ?: '-') . "\nInvestimento em anúncios: " . ($f['inv'] ?: '-') . "\nPágina: " . ($f['pagina'] ?: ($f['origem'] ?: '-')) . ($f['utm_source'] ? "\nUTM: {$f['utm_source']} / {$f['utm_medium']} / {$f['utm_campaign']}" . ($f['utm_content'] ? " / {$f['utm_content']}" : '') . ($f['utm_term'] ? " / {$f['utm_term']}" : '') : '');
         try { smtp_send($cfg, [$cfg['notify'] ?? $cfg['user']], 'Movex · diagnóstico: ' . $f['nome'], $txt, mail_html($txt)); } catch (Throwable $e) { /* o pedido já foi salvo */ }
     }
     out(['ok' => true]);
