@@ -2014,6 +2014,19 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 #form .diag .btn-rg{box-shadow:none!important}
 #form .diag-ok{background:#fff;color:#0b1a44;box-shadow:none;border-radius:26px}
 #form .diag-ok p{color:#4a5878}
+
+/* Formulário: texto alinhado ao cartão, topo com topo e base com base */
+#form .diag input,#form .diag select{font-weight:500!important}
+@media (min-width:1061px){
+#form .diag-grid{align-items:stretch!important}
+#form .dg-copy{display:flex;flex-direction:column;justify-content:space-between}
+#form .dg-copy h2{margin-top:-5px!important;margin-left:-2px}
+#form .diag{gap:15px 16px!important;padding:30px 32px!important}
+#form .diag input,#form .diag select{height:48px}
+#form .dg-list{align-items:stretch!important;gap:12px!important;margin:auto 0 0!important}
+#form .dg-list li{gap:14px;padding:20px 22px;border-radius:18px;font-size:16px}
+#form .dg-list svg{width:26px;height:26px;padding:5px}
+}
 </style>
 </head>
 <body>
