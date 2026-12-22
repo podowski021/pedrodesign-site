@@ -1970,6 +1970,50 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 /* formulário: borda com traço girando, igual aos botões */
 #form .diag-box{padding:2px!important;background:conic-gradient(from var(--r),rgba(255,255,255,.14) 0%,rgba(255,255,255,.14) 55%,rgba(255,255,255,.45) 70%,rgba(255,255,255,.8) 82%,#fff 88%,rgba(255,255,255,.8) 92%,rgba(255,255,255,.45) 96%,rgba(255,255,255,.14) 100%)!important;animation:rgSpin 4s linear infinite}
 @media (prefers-reduced-motion:reduce){#form .diag-box{animation:none}}
+
+/* Diagnóstico: PDF de verdade folheando, ligado à lista */
+#diagnostico .sol-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,60px)}
+.gs-diag .sol-media{padding-inline:0!important}
+#diagnostico .dv-list li{padding:0;overflow:hidden;transition:background .4s,box-shadow .4s}
+.dv-b{position:relative;display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 16px;border:0;background:none;font:inherit;line-height:inherit;color:inherit;text-align:left;cursor:pointer}
+.dv-b::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3d86ff,#8fb6ff);transform:scaleX(0);transform-origin:0 50%}
+.dv-list li.on{background:rgba(61,134,255,.17)!important;box-shadow:inset 0 0 0 1px rgba(143,182,255,.5)!important}
+.dv-list li.on .dv-b{color:#dbe5fb}
+.dv-list li.on .dv-b::after{transform:scaleX(1)}
+.dk{min-width:0;scroll-margin-top:96px}
+.gs-diag.dk-auto li.on .dv-b::after{animation:dkBar 5s linear both}
+@keyframes dkBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dv-b:focus-visible{outline:2px solid #8fb6ff;outline-offset:-3px;border-radius:16px}
+.dk-bar{position:relative;z-index:9;display:flex;align-items:center;gap:12px;padding:0 4px 38px;color:#b9c8ea;font-size:14px}
+.dk-pdf{flex:none;padding:5px 9px;border-radius:8px;background:#ef4444;color:#fff;font-family:var(--display);font-size:12px;font-weight:800;line-height:1.2}
+.dk-nm{min-width:0;color:#fff;font-weight:600}.dk-nm i{font-style:normal;font-weight:400;color:#a9bbe2;margin-left:6px}
+.dk-ct{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}.dk-ct b{color:#fff}
+.dk-st{position:relative;aspect-ratio:16/9;perspective:1600px}
+.dk-pg{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 34px 60px -30px rgba(0,0,0,.75);transform-origin:50% 0;transition:transform .85s cubic-bezier(.3,.8,.25,1),opacity .5s,filter .85s;transform:translateY(-36px) scale(.88);opacity:0;z-index:1;will-change:transform}
+.dk-pg img{display:block;width:100%;height:100%;object-fit:cover}
+.dk-pg.p0{transform:none;opacity:1;z-index:6}
+.dk-pg.p1{transform:translateY(-13px) scale(.955);opacity:1;filter:brightness(.8);z-index:5}
+.dk-pg.p2{transform:translateY(-25px) scale(.91);opacity:1;filter:brightness(.6);z-index:4}
+.dk-pg.out{transform:translate(-9%,3%) rotate(-5deg);opacity:0;z-index:8}
+.dk-cap{margin:18px 0 0!important;font-size:14px!important;line-height:1.5!important;color:#a9bbe2;text-align:center;max-width:none!important}
+@media (max-width:980px){#diagnostico .sol-grid{grid-template-columns:minmax(0,1fr)}#diagnostico .sol-media{order:-1;width:100%;max-width:760px;margin-inline:auto}#diagnostico .dk-bar{text-align:left}}
+@media (max-width:760px){.dk-st{aspect-ratio:440/520;max-width:440px;margin-inline:auto}.dk-bar{max-width:440px;margin-inline:auto;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.dk-pg{transition:none}.gs-diag.dk-auto li.on .dv-b::after{animation:none}}
+
+/* Formulário branco, para dar destaque (pedido do Ezequiel, 22/12) */
+#form .diag-box{padding:2.5px!important;background:conic-gradient(from var(--r),#dbe5f8 0%,#dbe5f8 55%,#8fb6ff 72%,#2f6bff 86%,#8fb6ff 95%,#dbe5f8 100%)!important;box-shadow:0 40px 90px -40px rgba(0,8,30,.9)!important}
+#form .diag{background:#fff!important;border-radius:26px!important}
+#form .diag label{color:#22305a}
+#form .diag input,#form .diag select{color:#0b1a44!important;background-color:#f3f6fd!important;border-color:#c9d5ec;color-scheme:light}
+#form .diag input::placeholder{color:#64728f;opacity:1}
+#form .diag select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322305a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important}
+#form .diag input:focus,#form .diag select:focus{border-color:#2f6bff;background-color:#fff!important;box-shadow:0 0 0 3px rgba(47,107,255,.18)}
+#form .diag input:-webkit-autofill,#form .diag select:-webkit-autofill{-webkit-text-fill-color:#0b1a44;-webkit-box-shadow:0 0 0 60px #f3f6fd inset}
+#form .diag .f-note{color:#5a6888;text-wrap:balance}
+#form .diag .f-err{color:#c81e33!important}
+#form .diag .btn-rg{box-shadow:none!important}
+#form .diag-ok{background:#fff;color:#0b1a44;box-shadow:none;border-radius:26px}
+#form .diag-ok p{color:#4a5878}
 </style>
 </head>
 <body>
@@ -2071,21 +2115,20 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
     <div class="wrap sol-grid">
       <div class="sol-txt">
         
-        <ol class="dv-list"><li><span class="dv-n">01</span><span><b>Raio-X da presença digital.</b> Site, Google, Instagram e como as IAs enxergam a sua empresa.</span></li><li><span class="dv-n">02</span><span><b>Análise dos anúncios.</b> O que você já investe hoje, ou o ponto de partida ideal.</span></li><li><span class="dv-n">03</span><span><b>O que os concorrentes estão anunciando.</b> Ofertas, canais e posicionamento.</span></li><li><span class="dv-n">04</span><span><b>Gargalos do funil.</b> Onde a venda se perde.</span></li><li><span class="dv-n">05</span><span><b>Plano de ação priorizado.</b> O que fazer primeiro, em quais canais e quanto investir.</span></li></ol>
+        <ol class="dv-list"><li><button type="button" class="dv-b" data-go="0"><span class="dv-n">01</span><span><b>Raio-X da presença digital.</b> Site, Google, Instagram e como as IAs enxergam a sua empresa.</span></button></li><li><button type="button" class="dv-b" data-go="1"><span class="dv-n">02</span><span><b>Análise dos anúncios.</b> O que você já investe hoje, ou o ponto de partida ideal.</span></button></li><li><button type="button" class="dv-b" data-go="2"><span class="dv-n">03</span><span><b>O que os concorrentes estão anunciando.</b> Ofertas, canais e posicionamento.</span></button></li><li><button type="button" class="dv-b" data-go="3"><span class="dv-n">04</span><span><b>Gargalos do funil.</b> Onde a venda se perde.</span></button></li><li><button type="button" class="dv-b" data-go="4"><span class="dv-n">05</span><span><b>Plano de ação priorizado.</b> O que fazer primeiro, em quais canais e quanto investir.</span></button></li></ol>
         <div class="dv-val"><span>Diagnóstico com plano de ação: <s>R$ 5.000</s></span><span class="dv-zero">Para você: <b>R$ 0</b></span></div>
         <div class="sec-cta sol-cta"><a class="btn btn-primary btn-rg" href="#form">Quero receber meu diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <div class="sol-media"><div class="pdf" aria-hidden="true">
-          <div class="pdf-pg pg3"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
-          <div class="pdf-pg pg2"><span class="pg-h">Gargalos do funil</span><span class="pg-bars"><i style="--v:.92"></i><i style="--v:.64"></i><i style="--v:.38" class="r"></i><i style="--v:.2" class="r"></i></span><i></i><i class="s"></i><i></i></div>
-          <div class="pdf-pg pg1">
-            <img class="pdf-logo" src="../assets/movex-logo-branco-v2.svg" alt="" width="290" height="54">
-            <span class="pdf-k">Plano de ação</span>
-            <span class="pdf-t">Diagnóstico<br><b>Estratégico</b></span>
-            <span class="pdf-for">Preparado para<br><b>Sua Empresa</b></span>
-            <span class="pdf-x"></span>
+      <div class="sol-media"><div class="dk" role="group" aria-label="Exemplo de diagnóstico em PDF">
+          <div class="dk-bar"><span class="dk-pdf">PDF</span><span class="dk-nm">Diagnóstico Estratégico <i>Sua Empresa</i></span><span class="dk-ct"><b>1</b> / 5</span></div>
+          <div class="dk-st">
+            <picture class="dk-pg" data-p="0"><source media="(max-width:760px)" srcset="../assets/dg-raiox-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-raiox-v1.webp" alt="Página do diagnóstico: nota 55 de 100, com a pontuação de site, perfil no Google, buscas, anúncios, IAs e medição" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="1"><source media="(max-width:760px)" srcset="../assets/dg-verba-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-verba-v1.webp" alt="Página do diagnóstico: quanto investir por dia em cada grupo de campanha" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="2"><source media="(max-width:760px)" srcset="../assets/dg-concorrentes-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-concorrentes-v1.webp" alt="Página do diagnóstico: anúncios do nicho para modelar" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="3"><source media="(max-width:760px)" srcset="../assets/dg-gargalo-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-gargalo-v1.webp" alt="Página do diagnóstico: o ponto mais importante, o Meta está otimizando às cegas" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="4"><source media="(max-width:760px)" srcset="../assets/dg-plano-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-plano-v1.webp" alt="Página do diagnóstico: plano de ação em três fases" width="1680" height="945" loading="lazy" decoding="async"></picture>
           </div>
-          <span class="pdf-badge">PDF</span>
+          <p class="dk-cap">Páginas de diagnósticos reais. Os nomes das empresas foram ocultados.</p>
         </div></div>
     </div>
   </section>
@@ -2241,7 +2284,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
   <section class="sec gs-form" id="form" aria-labelledby="t-form">
     <div class="wrap diag-grid">
       <div class="dg-copy"><h2 id="t-form">Receba seu diagnóstico estratégico de <b>R$&nbsp;5.000</b> <em><b>sem custo.</b></em></h2>
-        <p>Preencha os dados abaixo. Nossa equipe analisa a sua empresa e entra em contato pelo WhatsApp para agendar a apresentação do diagnóstico.</p>
+        <p>Preencha o formulário. Nossa equipe analisa a sua empresa e entra em contato pelo WhatsApp para agendar a apresentação do diagnóstico.</p>
         
         <ul class="dg-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plano de ação em PDF, seu mesmo que não feche com a gente</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Análise feita por especialistas em performance</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sigilo absoluto dos seus dados</li></ul>
       </div>
@@ -2801,6 +2844,21 @@ var sec=hw.closest('section'),pin=matchMedia('(min-width:981px) and (min-height:
  p=Math.max(0,Math.min(1,p));line.style.setProperty('--p',p.toFixed(4));steps.forEach(function(s,i){s.classList.toggle('on',p>=pos[i]-0.001&&p>0)})}
 var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout();
 if(document.fonts)document.fonts.ready.then(layout);})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('diagnostico'),st=sec&&sec.querySelector('.dk-st'); if(!st) return;
+  var pg=[].slice.call(st.querySelectorAll('.dk-pg')),li=[].slice.call(sec.querySelectorAll('.dv-list li')),ct=sec.querySelector('.dk-ct b'),n=pg.length,cur=0,t=0,seen=false,hold=false,
+      calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lay(){ pg.forEach(function(p,i){ var d=(i-cur+n)%n; p.classList.toggle('p0',d===0); p.classList.toggle('p1',d===1); p.classList.toggle('p2',d===2); p.setAttribute('aria-hidden',d?'true':'false'); });
+    li.forEach(function(l,i){ l.classList.toggle('on',i===cur); l.firstChild.setAttribute('aria-pressed',i===cur?'true':'false'); }); ct.textContent=cur+1; }
+  function go(i){ if(i===cur) return; var o=pg[cur]; cur=(i+n)%n; pg.forEach(function(p){ p.classList.remove('out'); }); o.classList.add('out'); lay(); setTimeout(function(){ o.classList.remove('out'); },620); }
+  function run(){ clearTimeout(t); sec.classList.remove('dk-auto'); if(calm||!seen||hold) return; void sec.offsetWidth; sec.classList.add('dk-auto'); t=setTimeout(function(){ go(cur+1<n?cur+1:0); run(); },5000); }
+  li.forEach(function(l,i){ l.firstChild.addEventListener('click',function(){ go(i); run(); var d=sec.querySelector('.dk'); if(innerWidth<=980&&d.getBoundingClientRect().top<60) d.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }); });
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches){ st.addEventListener('mouseenter',function(){ hold=true; run(); }); st.addEventListener('mouseleave',function(){ hold=false; run(); }); }
+  lay();
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ var v=e[0].isIntersecting; if(v!==seen){ seen=v; if(v) pg.forEach(function(p){ p.querySelector('img').loading='eager'; }); run(); } },{threshold:.25}).observe(st);
+})();
 </script>
 </body>
 </html>
