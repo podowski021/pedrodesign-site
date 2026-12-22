@@ -1971,7 +1971,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 #form .diag-box{padding:2px!important;background:conic-gradient(from var(--r),rgba(255,255,255,.14) 0%,rgba(255,255,255,.14) 55%,rgba(255,255,255,.45) 70%,rgba(255,255,255,.8) 82%,#fff 88%,rgba(255,255,255,.8) 92%,rgba(255,255,255,.45) 96%,rgba(255,255,255,.14) 100%)!important;animation:rgSpin 4s linear infinite}
 @media (prefers-reduced-motion:reduce){#form .diag-box{animation:none}}
 
-/* Diagnóstico: PDF de verdade folheando, ligado à lista */
+/* Diagnóstico: exemplo de PDF (dados fictícios) deslizando, ligado à lista */
 #diagnostico .sol-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,60px)}
 .gs-diag .sol-media{padding-inline:0!important}
 #diagnostico .dv-list li{padding:0;overflow:hidden;transition:background .4s,box-shadow .4s}
@@ -1989,16 +1989,19 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 .dk-nm{min-width:0;color:#fff;font-weight:600}.dk-nm i{font-style:normal;font-weight:400;color:#a9bbe2;margin-left:6px}
 .dk-ct{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}.dk-ct b{color:#fff}
 .dk-st{position:relative;aspect-ratio:16/9;perspective:1600px}
-.dk-pg{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 34px 60px -30px rgba(0,0,0,.75);transform-origin:50% 0;transition:transform .85s cubic-bezier(.3,.8,.25,1),opacity .5s,filter .85s;transform:translateY(-36px) scale(.88);opacity:0;z-index:1;will-change:transform}
+.dk-st::before,.dk-st::after{content:"";position:absolute;inset:0;border-radius:16px;transform-origin:50% 0}
+.dk-st::before{background:#98a0b3;transform:translateY(-25px) scale(.91)}
+.dk-st::after{background:#ccd2df;transform:translateY(-13px) scale(.955)}
+.dk-vw{position:absolute;inset:0;z-index:2;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 34px 60px -30px rgba(0,0,0,.75);isolation:isolate}
+.dk-pg{position:absolute;inset:0;background:#fff;visibility:hidden;transform:translateX(100%)}
 .dk-pg img{display:block;width:100%;height:100%;object-fit:cover}
-.dk-pg.p0{transform:none;opacity:1;z-index:6}
-.dk-pg.p1{transform:translateY(-13px) scale(.955);opacity:1;filter:brightness(.8);z-index:5}
-.dk-pg.p2{transform:translateY(-25px) scale(.91);opacity:1;filter:brightness(.6);z-index:4}
-.dk-pg.out{transform:translate(-9%,3%) rotate(-5deg);opacity:0;z-index:8}
+.dk-pg.p0,.dk-pg.out{visibility:visible;transition:transform .75s cubic-bezier(.65,0,.2,1)}
+.dk-pg.p0{transform:none}
+.dk-pg.out{transform:translateX(-100%)}
 .dk-cap{margin:18px 0 0!important;font-size:14px!important;line-height:1.5!important;color:#a9bbe2;text-align:center;max-width:none!important}
 @media (max-width:980px){#diagnostico .sol-grid{grid-template-columns:minmax(0,1fr)}#diagnostico .sol-media{order:-1;width:100%;max-width:760px;margin-inline:auto}#diagnostico .dk-bar{text-align:left}}
 @media (max-width:760px){.dk-st{aspect-ratio:440/520;max-width:440px;margin-inline:auto}.dk-bar{max-width:440px;margin-inline:auto;font-size:13.5px}}
-@media (prefers-reduced-motion:reduce){.dk-pg{transition:none}.gs-diag.dk-auto li.on .dv-b::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.dk-pg.p0,.dk-pg.out{transition:none}.gs-diag.dk-auto li.on .dv-b::after{animation:none}}
 
 /* Formulário branco, para dar destaque (pedido do Ezequiel, 22/12) */
 #form .diag-box{padding:2.5px!important;background:conic-gradient(from var(--r),#dbe5f8 0%,#dbe5f8 55%,#8fb6ff 72%,#2f6bff 86%,#8fb6ff 95%,#dbe5f8 100%)!important;box-shadow:0 40px 90px -40px rgba(0,8,30,.9)!important}
@@ -2141,14 +2144,14 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
       </div>
       <div class="sol-media"><div class="dk" role="group" aria-label="Exemplo de diagnóstico em PDF">
           <div class="dk-bar"><span class="dk-pdf">PDF</span><span class="dk-nm">Diagnóstico Estratégico <i>Sua Empresa</i></span><span class="dk-ct"><b>1</b> / 5</span></div>
-          <div class="dk-st">
-            <picture class="dk-pg" data-p="0"><source media="(max-width:760px)" srcset="../assets/dg-raiox-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-raiox-v1.webp" alt="Página do diagnóstico: nota 55 de 100, com a pontuação de site, perfil no Google, buscas, anúncios, IAs e medição" width="1680" height="945" loading="lazy" decoding="async"></picture>
-            <picture class="dk-pg" data-p="1"><source media="(max-width:760px)" srcset="../assets/dg-verba-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-verba-v1.webp" alt="Página do diagnóstico: quanto investir por dia em cada grupo de campanha" width="1680" height="945" loading="lazy" decoding="async"></picture>
-            <picture class="dk-pg" data-p="2"><source media="(max-width:760px)" srcset="../assets/dg-concorrentes-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-concorrentes-v1.webp" alt="Página do diagnóstico: anúncios do nicho para modelar" width="1680" height="945" loading="lazy" decoding="async"></picture>
-            <picture class="dk-pg" data-p="3"><source media="(max-width:760px)" srcset="../assets/dg-gargalo-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-gargalo-v1.webp" alt="Página do diagnóstico: o ponto mais importante, o Meta está otimizando às cegas" width="1680" height="945" loading="lazy" decoding="async"></picture>
-            <picture class="dk-pg" data-p="4"><source media="(max-width:760px)" srcset="../assets/dg-plano-cel-v1.webp" width="880" height="1040"><img src="../assets/dg-plano-v1.webp" alt="Página do diagnóstico: plano de ação em três fases" width="1680" height="945" loading="lazy" decoding="async"></picture>
-          </div>
-          <p class="dk-cap">Páginas de diagnósticos reais. Os nomes das empresas foram ocultados.</p>
+          <div class="dk-st"><div class="dk-vw">
+            <picture class="dk-pg p0" data-p="0"><source media="(max-width:760px)" srcset="../assets/dg-raiox-cel-v2.webp" width="880" height="1040"><img src="../assets/dg-raiox-v2.webp" alt="Exemplo de página do diagnóstico: nota 62 de 100, com a pontuação de site, perfil no Google, buscas, anúncios, IAs e medição" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="1"><source media="(max-width:760px)" srcset="../assets/dg-verba-cel-v2.webp" width="880" height="1040"><img src="../assets/dg-verba-v2.webp" alt="Exemplo de página do diagnóstico: quanto investir por dia em cada grupo de campanha" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="2"><source media="(max-width:760px)" srcset="../assets/dg-concorrentes-cel-v2.webp" width="880" height="1040"><img src="../assets/dg-concorrentes-v2.webp" alt="Exemplo de página do diagnóstico: exemplos de anúncios do nicho para modelar" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="3"><source media="(max-width:760px)" srcset="../assets/dg-gargalo-cel-v2.webp" width="880" height="1040"><img src="../assets/dg-gargalo-v2.webp" alt="Exemplo de página do diagnóstico: o ponto mais importante, o site recebe visitas, mas poucas viram contato" width="1680" height="945" loading="lazy" decoding="async"></picture>
+            <picture class="dk-pg" data-p="4"><source media="(max-width:760px)" srcset="../assets/dg-plano-cel-v2.webp" width="880" height="1040"><img src="../assets/dg-plano-v2.webp" alt="Exemplo de página do diagnóstico: plano de ação em três fases" width="1680" height="945" loading="lazy" decoding="async"></picture>
+          </div></div>
+          <p class="dk-cap">Exemplo de diagnóstico</p>
         </div></div>
     </div>
   </section>
@@ -2870,9 +2873,9 @@ if(document.fonts)document.fonts.ready.then(layout);})();
   var sec=document.getElementById('diagnostico'),st=sec&&sec.querySelector('.dk-st'); if(!st) return;
   var pg=[].slice.call(st.querySelectorAll('.dk-pg')),li=[].slice.call(sec.querySelectorAll('.dv-list li')),ct=sec.querySelector('.dk-ct b'),n=pg.length,cur=0,t=0,seen=false,hold=false,
       calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function lay(){ pg.forEach(function(p,i){ var d=(i-cur+n)%n; p.classList.toggle('p0',d===0); p.classList.toggle('p1',d===1); p.classList.toggle('p2',d===2); p.setAttribute('aria-hidden',d?'true':'false'); });
+  function lay(){ pg.forEach(function(p,i){ p.classList.toggle('p0',i===cur); p.setAttribute('aria-hidden',i===cur?'false':'true'); });
     li.forEach(function(l,i){ l.classList.toggle('on',i===cur); l.firstChild.setAttribute('aria-pressed',i===cur?'true':'false'); }); ct.textContent=cur+1; }
-  function go(i){ if(i===cur) return; var o=pg[cur]; cur=(i+n)%n; pg.forEach(function(p){ p.classList.remove('out'); }); o.classList.add('out'); lay(); setTimeout(function(){ o.classList.remove('out'); },620); }
+  function go(i){ if(i===cur) return; var o=pg[cur]; cur=(i+n)%n; pg.forEach(function(p){ p.classList.remove('out'); }); void st.offsetWidth; o.classList.add('out'); lay(); clearTimeout(go.t); go.t=setTimeout(function(){ o.classList.remove('out'); },780); }
   function run(){ clearTimeout(t); sec.classList.remove('dk-auto'); if(calm||!seen||hold) return; void sec.offsetWidth; sec.classList.add('dk-auto'); t=setTimeout(function(){ go(cur+1<n?cur+1:0); run(); },5000); }
   li.forEach(function(l,i){ l.firstChild.addEventListener('click',function(){ go(i); run(); var d=sec.querySelector('.dk'); if(innerWidth<=980&&d.getBoundingClientRect().top<60) d.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }); });
   if(window.matchMedia&&matchMedia('(hover:hover)').matches){ st.addEventListener('mouseenter',function(){ hold=true; run(); }); st.addEventListener('mouseleave',function(){ hold=false; run(); }); }
