@@ -2027,6 +2027,13 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
 #form .dg-list li{gap:14px;padding:20px 22px;border-radius:18px;font-size:16px}
 #form .dg-list svg{width:26px;height:26px;padding:5px}
 }
+
+/* Itens do formulário preenchem a altura do cartão, sem vão no meio */
+#form .dg-list li{align-items:center!important;gap:16px;padding:16px 20px!important;border-radius:18px!important;font-size:15px;font-weight:400;line-height:1.45;color:#b9c8ea}
+#form .dg-list li b{display:block;margin-bottom:2px;font-family:var(--display);font-size:17px;font-weight:700;line-height:1.3;color:#fff}
+#form .dg-list svg{flex:none;width:46px;height:46px;padding:11px;border-radius:14px;background:rgba(94,242,157,.13);color:#5ef29d}
+@media (min-width:1061px){#form .dg-copy{justify-content:flex-start}#form .dg-list{flex:1;margin:34px 0 0!important}#form .dg-list li{flex:1;padding:0 26px!important;gap:20px;font-size:16px}#form .dg-list li b{font-size:19px;margin-bottom:4px}#form .dg-list svg{width:54px;height:54px;padding:13px;border-radius:16px}}
+@media (max-width:560px){#form .dg-list li{gap:14px;padding:14px 16px!important;font-size:14px}#form .dg-list li b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -2299,7 +2306,7 @@ section .fs-title+p.lead,header .fs-title+p.lead,section h2#t-leak+p,section h2#
       <div class="dg-copy"><h2 id="t-form">Receba seu diagnóstico estratégico de <b>R$&nbsp;5.000</b> <em><b>sem custo.</b></em></h2>
         <p>Preencha o formulário. Nossa equipe analisa a sua empresa e entra em contato pelo WhatsApp para agendar a apresentação do diagnóstico.</p>
         
-        <ul class="dg-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plano de ação em PDF, seu mesmo que não feche com a gente</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Análise feita por especialistas em performance</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sigilo absoluto dos seus dados</li></ul>
+        <ul class="dg-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>Plano de ação em PDF</b>Seu, mesmo sem fechar com a gente.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg><span><b>Análise de especialistas</b>Feita por quem vive de performance.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v1.5"/></svg><span><b>Sigilo absoluto</b>Vale para todos os seus dados.</span></li></ul>
       </div>
       <div class="diag-box">
       <form class="diag" id="diag-form" aria-label="Diagnóstico estratégico gratuito" novalidate>
